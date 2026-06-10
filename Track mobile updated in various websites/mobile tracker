@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mobile Number Update Tracker</title>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root, [data-theme="light"] {
+  --color-bg: #f7f6f2; --color-surface: #f9f8f5; --color-surface-2: #fbfbf9;
+  --color-surface-offset: #f3f0ec; --color-surface-dynamic: #e6e4df;
+  --color-divider: #dcd9d5; --color-border: #d4d1ca;
+  --color-text: #28251d; --color-text-muted: #7a7974; --color-text-faint: #bab9b4;
+  --color-primary: #01696f; --color-primary-hover: #0c4e54;
+  --color-primary-highlight: #cedcd8;
+  --color-success: #437a22; --color-success-highlight: #d4dfcc;
+  --color-warning: #964219; --color-warning-highlight: #ddcfc6;
+  --color-error: #a12c7b; --color-error-highlight: #e0ced7;
+  --color-gold: #d19900; --color-gold-highlight: #e9e0c6;
+  --shadow-sm: 0 1px 2px oklch(0.2 0.01 80 / 0.06);
+  --shadow-md: 0 4px 12px oklch(0.2 0.01 80 / 0.08);
+  --shadow-lg: 0 12px 32px oklch(0.2 0.01 80 / 0.12);
+  --radius-sm: 0.375rem; --radius-md: 0.5rem; --radius-lg: 0.75rem; --radius-xl: 1rem; --radius-full: 9999px;
+  --transition: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  --font-body: 'Satoshi', 'Inter', sans-serif; --font-mono: 'JetBrains Mono', monospace;
+  --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+  --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+  --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+  --space-1:0.25rem;--space-2:0.5rem;--space-3:0.75rem;--space-4:1rem;--space-5:1.25rem;
+  --space-6:1.5rem;--space-8:2rem;--space-10:2.5rem;--space-12:3rem;--space-16:4rem;
+}
+[data-theme="dark"] {
+  --color-bg: #171614; --color-surface: #1c1b19; --color-surface-2: #201f1d;
+  --color-surface-offset: #1d1c1a; --color-surface-dynamic: #2d2c2a;
+  --color-divider: #262523; --color-border: #393836;
+  --color-text: #cdccca; --color-text-muted: #797876; --color-text-faint: #5a5957;
+  --color-primary: #4f98a3; --color-primary-hover: #227f8b;
+  --color-primary-highlight: #313b3b;
+  --color-success: #6daa45; --color-success-highlight: #3a4435;
+  --color-warning: #bb653b; --color-warning-highlight: #564942;
+  --color-error: #d163a7; --color-error-highlight: #4c3d46;
+  --color-gold: #e8af34; --color-gold-highlight: #4d4332;
+  --shadow-sm: 0 1px 2px oklch(0 0 0 / 0.2); --shadow-md: 0 4px 12px oklch(0 0 0 / 0.3);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{-webkit-font-smoothing:antialiased;scroll-behavior:smooth;}
+body{min-height:100dvh;font-family:var(--font-body);font-size:var(--text-sm);color:var(--color-text);background:var(--color-bg);line-height:1.6;}
+img,svg{display:block;max-width:100%;}
+button{cursor:pointer;background:none;border:none;font:inherit;color:inherit;}
+input,select,textarea{font:inherit;color:inherit;}
+a,button,[role="button"]{transition:color var(--transition),background var(--transition),border-color var(--transition),box-shadow var(--transition);}
+
+/* Layout */
+.app{display:grid;grid-template-rows:auto 1fr;min-height:100dvh;}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:var(--space-3) var(--space-6);background:var(--color-surface);border-bottom:1px solid var(--color-border);position:sticky;top:0;z-index:100;}
+.topbar-left{display:flex;align-items:center;gap:var(--space-3);}
+.logo{display:flex;align-items:center;gap:var(--space-2);}
+.logo-text{font-weight:700;font-size:var(--text-base);letter-spacing:-0.01em;}
+.logo-sub{font-size:var(--text-xs);color:var(--color-text-muted);font-family:var(--font-mono);}
+.topbar-actions{display:flex;align-items:center;gap:var(--space-2);}
+.icon-btn{width:36px;height:36px;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;color:var(--color-text-muted);}
+.icon-btn:hover{background:var(--color-surface-offset);color:var(--color-text);}
+
+.main{padding:var(--space-6);max-width:1100px;margin:0 auto;width:100%;}
+
+/* KPI Bar */
+.kpi-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-3);margin-bottom:var(--space-6);}
+.kpi{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-4);box-shadow:var(--shadow-sm);}
+.kpi-label{font-size:var(--text-xs);color:var(--color-text-muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:var(--space-1);}
+.kpi-value{font-size:var(--text-xl);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1;}
+.kpi-sub{font-size:var(--text-xs);color:var(--color-text-muted);margin-top:var(--space-1);}
+.kpi.done .kpi-value{color:var(--color-success);}
+.kpi.pending .kpi-value{color:var(--color-warning);}
+.kpi.critical .kpi-value{color:var(--color-error);}
+.kpi.total .kpi-value{color:var(--color-primary);}
+
+/* Progress */
+.progress-section{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-4) var(--space-5);margin-bottom:var(--space-6);box-shadow:var(--shadow-sm);}
+.progress-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-3);}
+.progress-title{font-weight:600;font-size:var(--text-base);}
+.progress-pct{font-size:var(--text-base);font-weight:700;font-variant-numeric:tabular-nums;color:var(--color-primary);}
+.progress-bar-bg{height:8px;background:var(--color-surface-dynamic);border-radius:var(--radius-full);overflow:hidden;}
+.progress-bar-fill{height:100%;background:var(--color-primary);border-radius:var(--radius-full);transition:width 0.6s cubic-bezier(0.16,1,0.3,1);}
+
+/* Controls */
+.controls{display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-4);flex-wrap:wrap;}
+.search-wrap{flex:1;min-width:200px;position:relative;}
+.search-input{width:100%;padding:var(--space-2) var(--space-3) var(--space-2) var(--space-8);background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);font-size:var(--text-sm);}
+.search-input:focus{outline:none;border-color:var(--color-primary);box-shadow:0 0 0 2px oklch(from var(--color-primary) l c h / 0.15);}
+.search-icon{position:absolute;left:var(--space-3);top:50%;transform:translateY(-50%);color:var(--color-text-faint);pointer-events:none;}
+.filter-btn{padding:var(--space-2) var(--space-4);background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);font-size:var(--text-xs);font-weight:500;color:var(--color-text-muted);cursor:pointer;}
+.filter-btn:hover{background:var(--color-surface-offset);color:var(--color-text);}
+.filter-btn.active{background:var(--color-primary-highlight);border-color:var(--color-primary);color:var(--color-primary);}
+.add-btn{display:flex;align-items:center;gap:var(--space-2);padding:var(--space-2) var(--space-4);background:var(--color-primary);color:#fff;border-radius:var(--radius-md);font-size:var(--text-sm);font-weight:600;white-space:nowrap;}
+.add-btn:hover{background:var(--color-primary-hover);}
+
+/* Table */
+.table-wrap{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm);}
+table{width:100%;border-collapse:collapse;}
+thead th{padding:var(--space-3) var(--space-4);text-align:left;font-size:var(--text-xs);font-weight:600;color:var(--color-text-muted);text-transform:uppercase;letter-spacing:0.06em;background:var(--color-surface-offset);border-bottom:1px solid var(--color-border);}
+tbody tr{border-bottom:1px solid var(--color-divider);}
+tbody tr:last-child{border-bottom:none;}
+tbody tr:hover{background:var(--color-surface-offset);}
+tbody td{padding:var(--space-3) var(--space-4);font-size:var(--text-sm);vertical-align:middle;}
+
+/* Category badge */
+.cat-badge{display:inline-flex;align-items:center;gap:4px;padding:2px var(--space-2);border-radius:var(--radius-full);font-size:var(--text-xs);font-weight:500;}
+.cat-govt{background:color-mix(in oklch,var(--color-gold) 15%,var(--color-bg));color:var(--color-gold);}
+.cat-bank{background:color-mix(in oklch,var(--color-primary) 15%,var(--color-bg));color:var(--color-primary);}
+.cat-invest{background:color-mix(in oklch,var(--color-success) 15%,var(--color-bg));color:var(--color-success);}
+.cat-upi{background:color-mix(in oklch,var(--color-error) 12%,var(--color-bg));color:var(--color-error);}
+.cat-insurance{background:color-mix(in oklch,var(--color-warning) 15%,var(--color-bg));color:var(--color-warning);}
+.cat-app{background:color-mix(in oklch,var(--color-text-faint) 20%,var(--color-bg));color:var(--color-text-muted);}
+
+/* Priority dot */
+.priority-dot{width:8px;height:8px;border-radius:50%;display:inline-block;}
+.p-critical{background:var(--color-error);}
+.p-high{background:var(--color-warning);}
+.p-medium{background:var(--color-gold);}
+.p-low{background:var(--color-success);}
+
+/* Status badge */
+.status-badge{display:inline-flex;align-items:center;gap:4px;padding:3px var(--space-2);border-radius:var(--radius-full);font-size:var(--text-xs);font-weight:600;cursor:pointer;transition:opacity var(--transition);}
+.status-badge:hover{opacity:0.8;}
+.s-done{background:var(--color-success-highlight);color:var(--color-success);}
+.s-pending{background:var(--color-warning-highlight);color:var(--color-warning);}
+.s-na{background:var(--color-surface-dynamic);color:var(--color-text-muted);}
+
+/* Notes */
+.note-input{width:100%;background:transparent;border:none;font-size:var(--text-xs);color:var(--color-text-muted);resize:none;outline:none;font-family:var(--font-body);cursor:pointer;}
+.note-input:focus{color:var(--color-text);background:var(--color-surface-2);border-radius:var(--radius-sm);padding:2px 4px;}
+
+/* Modal */
+.modal-overlay{position:fixed;inset:0;background:oklch(0.1 0 0 / 0.6);z-index:200;display:flex;align-items:center;justify-content:center;padding:var(--space-4);opacity:0;pointer-events:none;transition:opacity 0.2s;}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);padding:var(--space-6);width:100%;max-width:480px;box-shadow:var(--shadow-lg);transform:translateY(8px);transition:transform 0.2s cubic-bezier(0.16,1,0.3,1);}
+.modal-overlay.open .modal{transform:translateY(0);}
+.modal-title{font-weight:700;font-size:var(--text-lg);margin-bottom:var(--space-5);}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);}
+.form-grid .full{grid-column:1/-1;}
+.field label{display:block;font-size:var(--text-xs);font-weight:600;color:var(--color-text-muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:var(--space-1);}
+.field input,.field select,.field textarea{width:100%;padding:var(--space-2) var(--space-3);background:var(--color-surface-offset);border:1px solid var(--color-border);border-radius:var(--radius-md);font-size:var(--text-sm);}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--color-primary);}
+.modal-actions{display:flex;gap:var(--space-3);justify-content:flex-end;margin-top:var(--space-5);}
+.btn-cancel{padding:var(--space-2) var(--space-4);border-radius:var(--radius-md);font-size:var(--text-sm);font-weight:600;color:var(--color-text-muted);background:var(--color-surface-offset);}
+.btn-cancel:hover{background:var(--color-surface-dynamic);}
+.btn-save{padding:var(--space-2) var(--space-5);border-radius:var(--radius-md);font-size:var(--text-sm);font-weight:700;background:var(--color-primary);color:#fff;}
+.btn-save:hover{background:var(--color-primary-hover);}
+
+/* Export */
+.export-btn{display:flex;align-items:center;gap:var(--space-2);padding:var(--space-2) var(--space-4);background:var(--color-surface-offset);border:1px solid var(--color-border);border-radius:var(--radius-md);font-size:var(--text-xs);font-weight:500;color:var(--color-text-muted);}
+.export-btn:hover{background:var(--color-surface-dynamic);color:var(--color-text);}
+
+/* Empty state */
+.empty-state{text-align:center;padding:var(--space-16) var(--space-8);color:var(--color-text-muted);}
+.empty-state h3{color:var(--color-text);margin-bottom:var(--space-2);font-size:var(--text-base);}
+
+/* Responsive */
+@media(max-width:768px){
+  .kpi-bar{grid-template-columns:repeat(2,1fr);}
+  .main{padding:var(--space-4);}
+  .topbar{padding:var(--space-3) var(--space-4);}
+  .logo-sub{display:none;}
+  table thead th:nth-child(4),table tbody td:nth-child(4){display:none;}
+  .form-grid{grid-template-columns:1fr;}
+}
+@media(max-width:480px){
+  table thead th:nth-child(5),table tbody td:nth-child(5){display:none;}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- Topbar -->
+<header class="topbar">
+  <div class="topbar-left">
+    <div class="logo">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-label="Mobile Tracker logo">
+        <rect width="28" height="28" rx="7" fill="currentColor" style="color:var(--color-primary)"/>
+        <rect x="9" y="5" width="10" height="18" rx="2.5" stroke="#fff" stroke-width="1.5" fill="none"/>
+        <line x1="12" y1="20" x2="16" y2="20" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="20" cy="8" r="4" fill="#fff" opacity="0.15"/>
+        <path d="M18.5 8l1 1 2-2" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div>
+        <div class="logo-text">MobileTracker</div>
+        <div class="logo-sub">Number Update Checklist</div>
+      </div>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <button class="export-btn" onclick="exportCSV()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Export CSV
+    </button>
+    <button class="icon-btn" data-theme-toggle aria-label="Toggle theme">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- Main -->
+<main class="main">
+
+  <!-- KPIs -->
+  <div class="kpi-bar">
+    <div class="kpi total"><div class="kpi-label">Total Services</div><div class="kpi-value" id="kpi-total">0</div><div class="kpi-sub">tracked</div></div>
+    <div class="kpi done"><div class="kpi-label">Updated</div><div class="kpi-value" id="kpi-done">0</div><div class="kpi-sub">completed</div></div>
+    <div class="kpi pending"><div class="kpi-label">Pending</div><div class="kpi-value" id="kpi-pending">0</div><div class="kpi-sub">remaining</div></div>
+    <div class="kpi critical"><div class="kpi-label">Critical</div><div class="kpi-value" id="kpi-critical">0</div><div class="kpi-sub">must-do first</div></div>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress-section">
+    <div class="progress-header">
+      <span class="progress-title">Overall Progress</span>
+      <span class="progress-pct" id="prog-pct">0%</span>
+    </div>
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="prog-bar" style="width:0%"></div></div>
+  </div>
+
+  <!-- Controls -->
+  <div class="controls">
+    <div class="search-wrap">
+      <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" class="search-input" id="search-input" placeholder="Search services..." oninput="renderTable()">
+    </div>
+    <button class="filter-btn active" data-filter="all" onclick="setFilter('all',this)">All</button>
+    <button class="filter-btn" data-filter="pending" onclick="setFilter('pending',this)">Pending</button>
+    <button class="filter-btn" data-filter="done" onclick="setFilter('done',this)">Done</button>
+    <button class="filter-btn" data-filter="critical" onclick="setFilter('critical',this)">Critical</button>
+    <button class="add-btn" onclick="openModal()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Add Service
+    </button>
+  </div>
+
+  <!-- Table -->
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Service / Platform</th>
+          <th>Category</th>
+          <th>Priority</th>
+          <th>Updated On</th>
+          <th>Status</th>
+          <th>Notes</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="table-body"></tbody>
+    </table>
+    <div class="empty-state" id="empty-state" style="display:none;">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin:0 auto var(--space-3);color:var(--color-text-faint)"><rect x="9" y="2" width="6" height="2" rx="1"/><path d="M4 6h16v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><line x1="9" y1="11" x2="15" y2="11"/><line x1="9" y1="15" x2="12" y2="15"/></svg>
+      <h3>No matching services</h3>
+      <p>Try a different filter or search term.</p>
+    </div>
+  </div>
+</main>
+</div>
+
+<!-- Add/Edit Modal -->
+<div class="modal-overlay" id="modal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h2 class="modal-title" id="modal-title">Add Service</h2>
+    <div class="form-grid">
+      <div class="field full">
+        <label>Service Name *</label>
+        <input type="text" id="f-name" placeholder="e.g. SBI Savings Account">
+      </div>
+      <div class="field">
+        <label>Category</label>
+        <select id="f-cat">
+          <option value="govt">Government / KYC</option>
+          <option value="bank">Bank / Finance</option>
+          <option value="invest">Trading / Invest</option>
+          <option value="upi">UPI / Payments</option>
+          <option value="insurance">Insurance</option>
+          <option value="app">Apps / Others</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Priority</label>
+        <select id="f-priority">
+          <option value="critical">Critical</option>
+          <option value="high">High</option>
+          <option value="medium" selected>Medium</option>
+          <option value="low">Low</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Status</label>
+        <select id="f-status">
+          <option value="pending">Pending</option>
+          <option value="done">Done</option>
+          <option value="na">N/A</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Updated On</label>
+        <input type="date" id="f-date">
+      </div>
+      <div class="field full">
+        <label>Notes</label>
+        <textarea id="f-notes" rows="2" placeholder="Any notes, contact info, steps..."></textarea>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-save" onclick="saveEntry()">Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// --- State ---
+let data = [
+  {id:1,name:'Aadhaar (UIDAI)',cat:'govt',priority:'critical',status:'pending',date:'',notes:'Update at uidai.gov.in or nearest Aadhaar centre'},
+  {id:2,name:'PAN / Income Tax Portal',cat:'govt',priority:'critical',status:'pending',date:'',notes:'incometax.gov.in — must match Aadhaar'},
+  {id:3,name:'EPFO / UAN (PF)',cat:'govt',priority:'critical',status:'pending',date:'',notes:'unifiedportal-mem.epfindia.gov.in'},
+  {id:4,name:'Primary Savings Bank',cat:'bank',priority:'critical',status:'pending',date:'',notes:'Visit branch or use net banking KYC'},
+  {id:5,name:'Demat Account (Dhan)',cat:'invest',priority:'critical',status:'pending',date:'',notes:'Dhan app > Profile > Mobile Update'},
+  {id:6,name:'Zerodha / Other Broker',cat:'invest',priority:'critical',status:'pending',date:'',notes:'Support ticket or KYC update page'},
+  {id:7,name:'PhonePe',cat:'upi',priority:'critical',status:'pending',date:'',notes:'Phone number IS the UPI ID — re-register on new number'},
+  {id:8,name:'Google Pay (GPay)',cat:'upi',priority:'critical',status:'pending',date:'',notes:'Re-link bank account on new number'},
+  {id:9,name:'Paytm',cat:'upi',priority:'critical',status:'pending',date:'',notes:'Wallet + UPI — update before deactivating old number'},
+  {id:10,name:'LIC Policy',cat:'insurance',priority:'high',status:'pending',date:'',notes:'Online: licindia.in or nearest branch with policy copy'},
+  {id:11,name:'Health / Car Insurance',cat:'insurance',priority:'high',status:'pending',date:'',notes:'Contact insurer support or portal'},
+  {id:12,name:'CAMS / KFintech MF',cat:'invest',priority:'high',status:'pending',date:'',notes:'camsonline.com — mutual fund folios'},
+  {id:13,name:'CDSL / NSDL',cat:'invest',priority:'high',status:'pending',date:'',notes:'Depository account — update via DP'},
+  {id:14,name:'NSE / BSE Login',cat:'invest',priority:'high',status:'pending',date:'',notes:'Update via broker only'},
+  {id:15,name:'WhatsApp',cat:'app',priority:'high',status:'pending',date:'',notes:'Settings > Account > Change Number'},
+  {id:16,name:'Telegram',cat:'app',priority:'medium',status:'pending',date:'',notes:'Settings > Phone > Change Number'},
+  {id:17,name:'GST Portal',cat:'govt',priority:'medium',status:'pending',date:'',notes:'gst.gov.in — if registered for GST'},
+  {id:18,name:'TRAI / DND',cat:'govt',priority:'low',status:'pending',date:'',notes:'Re-register DND preferences on new number'},
+  {id:19,name:'Email Recovery (Gmail/etc)',cat:'app',priority:'medium',status:'pending',date:'',notes:'Update recovery phone in account settings'},
+  {id:20,name:'LinkedIn / Social Media',cat:'app',priority:'low',status:'pending',date:'',notes:'Update 2FA and account recovery'},
+];
+let nextId = 21;
+let activeFilter = 'all';
+let editingId = null;
+
+// --- Render ---
+function renderTable() {
+  const q = document.getElementById('search-input').value.toLowerCase();
+  let rows = data.filter(d => {
+    const matchQ = !q || d.name.toLowerCase().includes(q) || d.notes.toLowerCase().includes(q);
+    if (!matchQ) return false;
+    if (activeFilter === 'pending') return d.status === 'pending';
+    if (activeFilter === 'done') return d.status === 'done';
+    if (activeFilter === 'critical') return d.priority === 'critical';
+    return true;
+  });
+
+  const tbody = document.getElementById('table-body');
+  const empty = document.getElementById('empty-state');
+
+  if (rows.length === 0) { tbody.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display = 'none';
+
+  tbody.innerHTML = rows.map(d => `
+    <tr>
+      <td><strong style="font-size:var(--text-sm)">${escHtml(d.name)}</strong></td>
+      <td><span class="cat-badge cat-${d.cat}">${catLabel(d.cat)}</span></td>
+      <td><span class="priority-dot p-${d.priority}" title="${d.priority}"></span> <span style="font-size:var(--text-xs);color:var(--color-text-muted);text-transform:capitalize">${d.priority}</span></td>
+      <td><span style="font-variant-numeric:tabular-nums;font-size:var(--text-xs);color:var(--color-text-muted)">${d.date || '—'}</span></td>
+      <td><span class="status-badge s-${d.status}" onclick="cycleStatus(${d.id})">${statusLabel(d.status)}</span></td>
+      <td><textarea class="note-input" rows="1" onchange="updateNote(${d.id},this.value)" title="Click to edit notes">${escHtml(d.notes)}</textarea></td>
+      <td style="white-space:nowrap">
+        <button class="icon-btn" onclick="openModal(${d.id})" title="Edit" style="width:30px;height:30px">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        </button>
+        <button class="icon-btn" onclick="deleteEntry(${d.id})" title="Delete" style="width:30px;height:30px;color:var(--color-error)">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+        </button>
+      </td>
+    </tr>
+  `).join('');
+
+  updateKPIs();
+}
+
+function updateKPIs() {
+  const total = data.length;
+  const done = data.filter(d=>d.status==='done').length;
+  const pending = data.filter(d=>d.status==='pending').length;
+  const critical = data.filter(d=>d.priority==='critical'&&d.status==='pending').length;
+  const pct = total ? Math.round((done/total)*100) : 0;
+  document.getElementById('kpi-total').textContent = total;
+  document.getElementById('kpi-done').textContent = done;
+  document.getElementById('kpi-pending').textContent = pending;
+  document.getElementById('kpi-critical').textContent = critical;
+  document.getElementById('prog-pct').textContent = pct+'%';
+  document.getElementById('prog-bar').style.width = pct+'%';
+}
+
+// --- Helpers ---
+function catLabel(c){return{govt:'Gov/KYC',bank:'Bank',invest:'Trading',upi:'UPI/Pay',insurance:'Insurance',app:'Apps'}[c]||c;}
+function statusLabel(s){return{done:'✓ Done',pending:'⋯ Pending',na:'— N/A'}[s]||s;}
+function escHtml(str){const d=document.createElement('div');d.appendChild(document.createTextNode(str));return d.innerHTML;}
+function setFilter(f,el){activeFilter=f;document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');renderTable();}
+function cycleStatus(id){const d=data.find(x=>x.id===id);if(!d)return;const cycle={pending:'done',done:'na',na:'pending'};d.status=cycle[d.status]||'pending';if(d.status==='done')d.date=new Date().toISOString().slice(0,10);renderTable();}
+function updateNote(id,val){const d=data.find(x=>x.id===id);if(d)d.notes=val;}
+function deleteEntry(id){if(confirm('Remove this service?')){data=data.filter(x=>x.id!==id);renderTable();}}
+
+// --- Modal ---
+function openModal(id=null){
+  editingId=id;
+  const modal=document.getElementById('modal');
+  document.getElementById('modal-title').textContent=id?'Edit Service':'Add Service';
+  const entry=id?data.find(x=>x.id===id):{name:'',cat:'bank',priority:'medium',status:'pending',date:'',notes:''};
+  document.getElementById('f-name').value=entry.name;
+  document.getElementById('f-cat').value=entry.cat;
+  document.getElementById('f-priority').value=entry.priority;
+  document.getElementById('f-status').value=entry.status;
+  document.getElementById('f-date').value=entry.date;
+  document.getElementById('f-notes').value=entry.notes;
+  modal.classList.add('open');
+  setTimeout(()=>document.getElementById('f-name').focus(),100);
+}
+function closeModal(){document.getElementById('modal').classList.remove('open');editingId=null;}
+function saveEntry(){
+  const name=document.getElementById('f-name').value.trim();
+  if(!name){alert('Service name is required.');return;}
+  const entry={name,cat:document.getElementById('f-cat').value,priority:document.getElementById('f-priority').value,status:document.getElementById('f-status').value,date:document.getElementById('f-date').value,notes:document.getElementById('f-notes').value};
+  if(editingId){Object.assign(data.find(x=>x.id===editingId),entry);}
+  else{data.push({id:nextId++,...entry});}
+  closeModal();renderTable();
+}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target===document.getElementById('modal'))closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+// --- Export ---
+function exportCSV(){
+  const header=['Service','Category','Priority','Status','Updated On','Notes'];
+  const rows=data.map(d=>[d.name,catLabel(d.cat),d.priority,d.status,d.date,d.notes].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(','));
+  const csv=[header.join(','),...rows].join('\n');
+  const blob=new Blob([csv],{type:'text/csv'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mobile-number-tracker.csv';a.click();
+}
+
+// --- Theme Toggle ---
+(function(){
+  const t=document.querySelector('[data-theme-toggle]'),r=document.documentElement;
+  let d=r.getAttribute('data-theme')||'dark';
+  function setTheme(mode){d=mode;r.setAttribute('data-theme',d);t&&(t.innerHTML=d==='dark'?'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>':'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>');}
+  setTheme(d);
+  t&&t.addEventListener('click',()=>setTheme(d==='dark'?'light':'dark'));
+})();
+
+// --- Init ---
+renderTable();
+</script>
+</body>
+</html>
