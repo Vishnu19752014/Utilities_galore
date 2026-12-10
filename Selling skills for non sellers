@@ -1,1 +1,936 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ethical & High-Growth Sales Mastery Dashboard</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-light: #273449;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --target: #34d399;
+      --warn: #f59e0b;
+      --border: #334155;
+    }
+    html { scroll-behavior: smooth; }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; line-height: 1.5; }
+    .container { max-width: 1220px; margin: 0 auto; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 14px; }
+    h1 { margin: 0; font-size: 1.55rem; }
+    .subtitle { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+    .subtitle a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .subtitle a:hover { text-decoration: underline; }
+
+    /* Top Problem Statement, Vision & Logical Flow */
+    .motto-box { background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--warn); border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; }
+    .vision-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .vision-card { background: rgba(15, 23, 42, 0.45); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; }
+    .vision-label { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--warn); margin-bottom: 4px; }
+    .vision-label.v-blue { color: var(--accent); }
+    .vision-card p { margin: 0; font-size: 0.85rem; color: #e2e8f0; }
+    .motto-box h2 { margin: 0 0 8px 0; font-size: 0.96rem; color: var(--warn); text-transform: uppercase; letter-spacing: 0.04em; }
+    .motto-list { margin: 0; padding-left: 18px; }
+    .motto-list li { margin-bottom: 6px; font-size: 0.85rem; color: #cbd5e1; }
+    .motto-list li:last-child { margin-bottom: 0; }
+    .hence { color: var(--warn); font-weight: 700; }
+
+    /* 3-Step Workflow Strip */
+    .workflow-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .workflow-step { background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 10px; padding: 12px 14px; }
+    .workflow-step-title { font-size: 0.84rem; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+    .workflow-step-desc { font-size: 0.8rem; color: #cbd5e1; margin: 0; }
+
+    .controls-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; background: var(--card); padding: 12px 16px; border-radius: 10px; border: 1px solid var(--border); }
+    .btn { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 7px 13px; border-radius: 8px; cursor: pointer; font-size: 0.84rem; transition: 0.2s; text-decoration: none; display: inline-flex; align-items: center; }
+    .btn:hover { border-color: var(--accent); color: var(--text); }
+    .btn.active { background: var(--accent); color: #0f172a; font-weight: 700; border-color: var(--accent); }
+    .btn.secondary { background: var(--bg); color: var(--muted); }
+    .btn.secondary.active { background: var(--accent); color: #0f172a; font-weight: 700; border-color: var(--accent); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .kpi-card { background: var(--card); padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border); }
+    .kpi-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; display: flex; align-items: center; gap: 6px; }
+    .kpi-value { font-size: 1.45rem; font-weight: 700; margin-top: 4px; color: var(--accent); }
+    .main-grid { display: grid; grid-template-columns: 1.08fr 1fr; gap: 20px; }
+    @media (max-width: 920px) { .main-grid { grid-template-columns: 1fr; } }
+    .panel { background: var(--card); padding: 18px 20px; border-radius: 12px; border: 1px solid var(--border); }
+    .panel h2 { margin: 0 0 10px 0; font-size: 1.06rem; display: flex; align-items: center; gap: 8px; }
+    .panel-note { font-size: 0.78rem; color: var(--muted); background: rgba(15, 23, 42, 0.5); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; margin-bottom: 14px; }
+    .slider-item { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .slider-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .slider-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; }
+    .slider-title { font-weight: 600; font-size: 0.92rem; display: flex; align-items: center; gap: 6px; }
+    .slider-meaning { font-size: 0.78rem; color: #cbd5e1; margin: 2px 0 6px 0; font-style: italic; }
+    .score-badge { background: var(--card-light); color: var(--accent); padding: 2px 8px; border-radius: 6px; font-weight: 700; font-size: 0.84rem; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .level-desc { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .bar-row { margin-bottom: 12px; }
+    .bar-labels { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 4px; }
+    .bar-track { height: 11px; background: var(--bg); border-radius: 6px; position: relative; overflow: hidden; }
+    .bar-target { position: absolute; top: 0; left: 0; height: 100%; background: rgba(52, 211, 153, 0.35); border-right: 2px solid var(--target); transition: width 0.3s; }
+    .bar-current { position: absolute; top: 0; left: 0; height: 100%; background: var(--accent); transition: width 0.3s; }
+    .prescription-card { background: var(--card-light); padding: 14px 15px; border-radius: 10px; border-left: 4px solid var(--warn); margin-bottom: 12px; }
+    .prescription-card:last-child { margin-bottom: 0; }
+    .prescription-card h3 { margin: 0 0 8px 0; font-size: 0.95rem; color: var(--text); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .prescription-card p { margin: 6px 0; font-size: 0.83rem; color: #cbd5e1; }
+    .study-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .study-link { font-size: 0.78rem; color: var(--accent); background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 3px 8px; border-radius: 6px; text-decoration: none; transition: 0.15s; }
+    .study-link:hover { background: var(--accent); color: #0f172a; font-weight: 600; }
+    .tag { display: inline-block; font-size: 0.72rem; padding: 2px 6px; border-radius: 4px; background: rgba(56, 189, 248, 0.15); color: var(--accent); margin-right: 6px; font-weight: 600; }
+    .tag.tier { background: rgba(245, 158, 11, 0.16); color: var(--warn); }
+    .horizon-pill { font-size: 0.74rem; padding: 2px 8px; border-radius: 99px; background: rgba(52, 211, 153, 0.15); color: var(--target); font-weight: 600; border: 1px solid rgba(52, 211, 153, 0.35); }
+    .legend { display: flex; gap: 16px; font-size: 0.8rem; color: var(--muted); margin-bottom: 12px; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+
+    /* Interactive Help Links */
+    .term-link { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; transition: color 0.15s; }
+    .term-link:hover { color: var(--accent); }
+    .help-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 16px; height: 16px; border-radius: 50%;
+      font-size: 0.68rem; font-weight: 700;
+      background: rgba(148, 163, 184, 0.18); color: var(--muted);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      flex-shrink: 0; transition: 0.2s;
+    }
+    .term-link:hover .help-icon { background: var(--warn); color: #0f172a; border-color: var(--warn); }
+
+    /* Below-the-Fold Reference Sections */
+    .glossary-divider { margin: 44px 0 20px 0; border-top: 2px dashed var(--border); padding-top: 26px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; }
+    .glossary-divider h2 { margin: 0; font-size: 1.32rem; color: var(--text); }
+    .glossary-sub { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
+    .glossary-group-title { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin: 26px 0 12px 0; font-weight: 700; }
+    .glossary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; }
+    .glossary-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .glossary-card h3 { margin: 0 0 8px 0; font-size: 0.98rem; color: var(--warn); }
+    .glossary-card p { margin: 0 0 10px 0; font-size: 0.86rem; color: #cbd5e1; }
+    .back-top { font-size: 0.78rem; color: var(--accent); text-decoration: none; font-weight: 600; align-self: flex-start; margin-top: 8px; }
+    .back-top:hover { text-decoration: underline; }
+
+    /* Tier Progression Box inside Cards */
+    .tier-box { background: rgba(15, 23, 42, 0.55); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin: 8px 0 6px 0; font-size: 0.8rem; color: #cbd5e1; }
+    .tier-heading { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; margin-bottom: 7px; border-bottom: 1px solid rgba(51, 65, 85, 0.7); padding-bottom: 4px; }
+    .tier-row { margin-bottom: 6px; }
+    .tier-row:last-child { margin-bottom: 0; }
+    .tier-label { font-weight: 700; color: var(--accent); }
+    .tier-label.mid { color: var(--warn); }
+    .tier-label.top { color: var(--target); }
+
+    @keyframes flashBorder {
+      0% { border-color: var(--warn); box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.45); background: var(--card-light); }
+      70% { border-color: var(--warn); box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2); background: var(--card-light); }
+      100% { border-color: var(--border); box-shadow: none; background: var(--card); }
+    }
+    .highlight-pulse { animation: flashBorder 2.2s ease-out; }
+  </style>
+</head>
+<body>
+  <div class="container" id="dashboard-top">
+    <header>
+      <div>
+        <h1>Ethical &amp; High-Growth Sales Mastery Dashboard</h1>
+        <div class="subtitle">
+          Self-Assessment &amp; Free Practical Training Guide — From Beginner to World-Class (Harvard-Level) Advisor &middot;
+          <a href="#glossary">Full Terminology &amp; Scale Guide &darr;</a>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn" onclick="exportProgress()">Save Snapshot (JSON)</button>
+        <button class="btn secondary" onclick="resetDefaults()">Reset</button>
+      </div>
+    </header>
+
+    <!-- PROBLEM STATEMENT, VISION & LOGICAL FLOW -->
+    <section class="motto-box" id="motto">
+      <div class="vision-grid">
+        <div class="vision-card">
+          <div class="vision-label">The Problem Statement</div>
+          <p>Genuinely useful products (such as financial protection, wealth planning, or essential advisory services) are rarely bought on their own—people delay due to lack of time, limited understanding, or bad past experiences with mis-selling. For someone entering sales after spending years in a non-sales career, learning to sell cleanly and ethically—yet firmly enough to build a sustainable, growing income—is a steep climb.</p>
+        </div>
+        <div class="vision-card">
+          <div class="vision-label v-blue">Our Vision</div>
+          <p>To create a structured, professional, zero-cost sales training path for anyone without a formal sales education—customized to their exact stage of career, personality, and current skill level—so they can grow systematically from a hesitant beginner to a confident, world-class advisor.</p>
+        </div>
+      </div>
+
+      <h2>Our Logical Flow — How We Designed This Tool</h2>
+      <ol class="motto-list">
+        <li><strong>Ethical yet Firm Selling:</strong> High-utility "push" products require building long-term client trust without being passive. <span class="hence">And hence,</span> this dashboard balances clean, client-first ethics with polite persistence so your income compounds steadily.</li>
+        <li><strong>Personality + Sales Skills Together:</strong> Moving from a non-sales background involves overcoming social hesitation, rejection fear, and vocal nervousness—not just memorizing pitches. <span class="hence">And hence,</span> we measure both practical selling techniques and core personality traits side by side.</li>
+        <li><strong>Separating Theory from Real Results:</strong> Reading about a technique is very different from closing a skeptical client in a live meeting. <span class="hence">And hence,</span> we built an 11-step (0–10) scale that clearly separates <em>basic knowledge</em> from <em>field practice</em> and <em>consistent conversion</em>.</li>
+        <li><strong>Free Public-Domain First:</strong> You do not need expensive courses or paid mentorships to learn world-class methods. <span class="hence">And hence,</span> every action plan starts with the best freely available public-domain links—matched to your current level—paired with practical, physical practice drills.</li>
+        <li><strong>Timeline-Matched Growth:</strong> What you practice in 1 week is very different from a 6-month transformation. <span class="hence">And hence,</span> selecting your Training Timeline automatically adapts your drills and measurable results to fit that exact period.</li>
+      </ol>
+    </section>
+
+    <!-- 3-STEP WORKFLOW INSTRUCTIONS -->
+    <div class="workflow-grid">
+      <div class="workflow-step">
+        <div class="workflow-step-title">STEP 1: Rate Yourself (Left Panel)</div>
+        <p class="workflow-step-desc">Pick a <strong>Starting Profile</strong> closest to your stage (or adjust all 8 sliders honestly from 0–10), then choose your <strong>Training Timeline</strong> (1 Week to 6 Months).</p>
+      </div>
+      <div class="workflow-step">
+        <div class="workflow-step-title">STEP 2: Check Your Target Gaps (Top-Right)</div>
+        <p class="workflow-step-desc">Review your <strong>Biggest Skill Gap</strong> card and the blue-vs-green bars to see exactly how many levels you aim to climb in this timeframe.</p>
+      </div>
+      <div class="workflow-step">
+        <div class="workflow-step-title">STEP 3: Follow Your Action Plan (Bottom-Right)</div>
+        <p class="workflow-step-desc">Focus only on the <strong>Top 3 Priority Action Plans</strong>—use the level-matched free study links, do the timeline-matched drill, and track your Measurable Result.</p>
+      </div>
+    </div>
+
+    <div class="controls-bar">
+      <a class="term-link" href="#exp-horizon" onclick="jumpTo('exp-horizon', event)" title="Changes your target growth AND adapts the drills in Section 3">
+        <span style="font-size:0.85rem; color:var(--muted); font-weight:600;">Training Timeline:</span>
+        <span class="help-icon">?</span>
+      </a>
+      <button class="btn horizon-btn" data-horizon="1 Week" onclick="setHorizon('1 Week')">1 Week</button>
+      <button class="btn horizon-btn" data-horizon="1 Month" onclick="setHorizon('1 Month')">1 Month</button>
+      <button class="btn horizon-btn active" data-horizon="3 Months" onclick="setHorizon('3 Months')">3 Months</button>
+      <button class="btn horizon-btn" data-horizon="6 Months" onclick="setHorizon('6 Months')">6 Months</button>
+
+      <a class="term-link" style="margin-left:auto;" href="#exp-presets" onclick="jumpTo('exp-presets', event)" title="Quick-load starting profiles for comparison">
+        <span style="font-size:0.85rem; color:var(--muted); font-weight:600;">Starting Profiles:</span>
+        <span class="help-icon">?</span>
+      </a>
+      <button class="btn secondary preset-btn" data-preset="transitioner" onclick="applyPreset('transitioner')">Non-Sales Transitioner</button>
+      <button class="btn secondary preset-btn" data-preset="mid" onclick="applyPreset('mid')">Mid-Level Advisor</button>
+      <button class="btn secondary preset-btn" data-preset="benchmark" onclick="applyPreset('benchmark')">World-Class Benchmark</button>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">
+          <a class="term-link" href="#exp-composite" onclick="jumpTo('exp-composite', event)" title="Your overall sales readiness percentage across all 8 skills">
+            Overall Readiness Score <span class="help-icon">?</span>
+          </a>
+        </div>
+        <div class="kpi-value" id="kpi-score">0%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">
+          <a class="term-link" href="#exp-bottleneck" onclick="jumpTo('exp-bottleneck', event)" title="Your single lowest-scoring skill currently holding back your income">
+            Biggest Skill Gap <span class="help-icon">?</span>
+          </a>
+        </div>
+        <div class="kpi-value" id="kpi-bottleneck" style="font-size:1.08rem; color:var(--warn);">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">
+          <a class="term-link" href="#exp-growth" onclick="jumpTo('exp-growth', event)" title="Target level jump per skill for your chosen training timeline">
+            Target Skill Jump <span class="help-icon">?</span>
+          </a>
+        </div>
+        <div class="kpi-value" id="kpi-target" style="color:var(--target);">+3 Levels</div>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <div class="panel">
+        <h2>
+          <a class="term-link" href="#exp-scale" onclick="jumpTo('exp-scale', event)" title="Why there is a 0–10 scale and how each tier works">
+            1. Rate Your 8 Core Skills (0–10) <span class="help-icon">?</span>
+          </a>
+        </h2>
+        <div id="sliders-container"></div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:20px;">
+        <div class="panel">
+          <h2>
+            <a class="term-link" href="#exp-benchmark" onclick="jumpTo('exp-benchmark', event)" title="Visual gap between your current score and your target goal">
+              2. Current Level vs. Target Goal <span class="help-icon">?</span>
+            </a>
+          </h2>
+          <div class="legend">
+            <span><span class="dot" style="background:var(--accent);"></span>Current Level</span>
+            <span><span class="dot" style="background:rgba(52,211,153,0.5); border:1px solid var(--target);"></span>Target Goal</span>
+          </div>
+          <div id="chart-container"></div>
+        </div>
+
+        <div class="panel">
+          <h2>
+            <a class="term-link" href="#exp-prescriptions" onclick="jumpTo('exp-prescriptions', event)" title="Auto-generated study links, practical drills, and measurable results for your 3 weakest skills">
+              3. Top 3 Priority Action Plans <span class="help-icon">?</span>
+            </a>
+            <span class="horizon-pill" id="prescription-horizon-badge" style="margin-left:auto;">3 Months Plan</span>
+          </h2>
+          <div class="panel-note">
+            <strong>How this updates:</strong> <em>Free Study</em> links automatically adapt to your <strong>current skill level</strong> (0–4, 5–6, or 7–10), while the <em>Practical Drill</em> and <em>Measurable Result</em> adapt to your selected <strong>Training Timeline</strong> (1 Week to 6 Months).
+          </div>
+          <div id="prescriptions-container"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BELOW-THE-FOLD REFERENCE & TERMINOLOGY GUIDE -->
+    <section id="glossary">
+      <div class="glossary-divider">
+        <div>
+          <h2>Complete Terminology, Scale &amp; Profile Reference Guide</h2>
+          <div class="glossary-sub">Click any <strong>?</strong> icon above to jump directly to its explanation here, or use <strong>&uarr; Back to Dashboard</strong> to return to the sliders.</div>
+        </div>
+        <a href="#dashboard-top" class="btn">&uarr; Back to Dashboard</a>
+      </div>
+
+      <!-- SECTION 1: WHY 0-10 SCALE & THE 3 STARTING PROFILES -->
+      <div class="glossary-group-title">Why a 0–10 Slider Scale &amp; What the 3 Starting Profiles Mean</div>
+      <div class="glossary-grid">
+        <div class="glossary-card" id="exp-scale">
+          <div>
+            <h3>1. Why a 10-Count (0–10) Slider Scale?</h3>
+            <p>A simple "Beginner / Intermediate / Expert" label is too vague to track real weekly progress. A <strong>0 to 10 scale (11 distinct steps)</strong> separates <em>book knowledge</em> from <em>live field practice</em> and <em>actual closing rates</em>:</p>
+            <div class="tier-box">
+              <div class="tier-heading">What a typical person at each level looks like:</div>
+              <div class="tier-row"><span class="tier-label">Levels 0–2 (Zero to Basic):</span> New to selling or relying on rigid scripts; gets stuck the moment a client asks a tough question.</div>
+              <div class="tier-row"><span class="tier-label">Levels 3–4 (Non-Sales Transitioner):</span> Good conceptual understanding, but early field execution (&lt;10% close rate).</div>
+              <div class="tier-row"><span class="tier-label mid">Levels 5–6 (Mid-Level Advisor):</span> Closes warm leads steadily (15%–30% close rate), but struggles with deep skepticism or larger deals.</div>
+              <div class="tier-row"><span class="tier-label top">Levels 7–10 (World-Class / Harvard Benchmark):</span> Commands executive respect, reverses past mis-selling distrust, and runs a referral-driven practice (25%–40%+ close rate).</div>
+            </div>
+          </div>
+          <a href="#dashboard-top" class="back-top">&uarr; Back to Dashboard</a>
+        </div>
+
+        <div class="glossary-card" id="exp-presets">
+          <div>
+            <h3>Starting Profiles: Why We Included These 3 Tabs</h3>
+            <p><strong>Intention:</strong> When rating yourself for the first time, it is hard to guess your numbers from scratch. These 3 tabs act as <strong>instant starting mirrors</strong>—click the one closest to your current stage to fill the sliders and load level-matched study links, then fine-tune individual skills up or down.</p>
+            <div class="tier-box">
+              <div class="tier-heading">What each starting profile represents:</div>
+              <div class="tier-row"><span class="tier-label">Non-Sales Transitioner (Scores 3–5):</span> Built for experienced professionals moving from technical, banking, or non-sales roles into advisory selling. Strong domain knowledge, still building outreach rhythm and vocal authority.</div>
+              <div class="tier-row"><span class="tier-label mid">Mid-Level Advisor (Scores 5–6):</span> Built for active advisors who already close friendly leads steadily, but want to break through to higher-value clients and tougher skeptical prospects.</div>
+              <div class="tier-row"><span class="tier-label top">World-Class Benchmark (Scores 9):</span> Your north-star reference. Click this to see what elite, Harvard-level execution looks like across all 8 skills before switching back to your own scores.</div>
+            </div>
+          </div>
+          <a href="#dashboard-top" class="back-top">&uarr; Back to Dashboard</a>
+        </div>
+      </div>
+
+      <!-- SECTION 2: LEFT PANEL (8 SLIDERS) -->
+      <div class="glossary-group-title">Left Panel — The 8 Core Skills (With 3-Stage Behavioral Breakdown)</div>
+      <div class="glossary-grid" id="glossary-pillars"></div>
+
+      <!-- SECTION 3: RIGHT PANEL & TOP COCKPIT -->
+      <div class="glossary-group-title">Right Panel &amp; Top Controls Explained</div>
+      <div class="glossary-grid">
+        <div class="glossary-card" id="exp-benchmark">
+          <div>
+            <h3>2. Current Level vs. Target Goal</h3>
+            <p>A visual gap-checker comparing where you stand today (solid blue bar) against where you aim to reach by the end of your selected Training Timeline (green shaded extension). It shows at a glance which skills need the biggest push.</p>
+          </div>
+          <a href="#dashboard-top" class="back-top">&uarr; Back to Dashboard</a>
+        </div>
+
+        <div class="glossary-card" id="exp-prescriptions">
+          <div>
+            <h3>3. Top 3 Priority Action Plans</h3>
+            <p>Automatically picks your <strong>3 lowest-scoring skills</strong>. <strong>Free Study</strong> links adapt to your current skill tier (Transitioner, Mid-Level, or World-Class), while the <strong>Practical Drill</strong> and <strong>Measurable Result</strong> adapt to your chosen <strong>Training Timeline</strong> (1 Week to 6 Months).</p>
+          </div>
+          <a href="#dashboard-top" class="back-top">&uarr; Back to Dashboard</a>
+        </div>
+
+        <div class="glossary-card" id="exp-composite">
+          <div>
+            <h3>Overall Readiness Score</h3>
+            <p>Your combined readiness percentage (0% to 100%) averaged across all 8 skills. Use this single headline number to track your month-over-month progress as you save snapshots.</p>
+          </div>
+          <a href="#dashboard-top" class="back-top">&uarr; Back to Dashboard</a>
+        </div>
+
+        <div class="glossary-card" id="exp-bottleneck">
+          <div>
+            <h3>Biggest Skill Gap</h3>
+            <p>Your single weakest skill right now. In sales, your income is usually held back by your lowest skill (for example, having Level 8 product knowledge but Level 3 follow-up discipline). Fixing this one gap gives you the fastest income jump.</p>
+          </div>
+          <a href="#dashboard-top" class="back-top">&uarr; Back to Dashboard</a>
+        </div>
+
+        <div class="glossary-card" id="exp-growth">
+          <div>
+            <h3>Target Skill Jump</h3>
+            <p>The realistic level improvement expected within your chosen timeline: <strong>+1 level</strong> in 1 Week, <strong>+2 levels</strong> in 1 Month, <strong>+3 levels</strong> in 3 Months, or <strong>+4 levels</strong> in 6 Months (capped at Level 10).</p>
+          </div>
+          <a href="#dashboard-top" class="back-top">&uarr; Back to Dashboard</a>
+        </div>
+
+        <div class="glossary-card" id="exp-horizon">
+          <div>
+            <h3>Training Timeline (1 Week to 6 Months)</h3>
+            <p>Sets both your target jump and the depth of your Section 3 Practical Drills. <strong>1 Week</strong> gives quick tactical drills; <strong>1 Month</strong> builds daily habits; <strong>3 Months</strong> drives live closing &amp; call reviews; <strong>6 Months</strong> builds a self-sustaining, referral-driven practice.</p>
+          </div>
+          <a href="#dashboard-top" class="back-top">&uarr; Back to Dashboard</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const PRESETS = {
+      transitioner: [4, 5, 3, 4, 4, 3, 5, 4],
+      mid: [6, 6, 5, 5, 6, 5, 6, 5],
+      benchmark: [9, 9, 9, 9, 9, 9, 9, 9]
+    };
+
+    const LEVELS = [
+      "Level 0: Zero Baseline — Relies on raw technical explanations; no structured selling.",
+      "Level 1: Conceptual Basics — Knows basic sales terms conceptually; zero field practice.",
+      "Level 2: Basic Execution — Uses scripted pitches; struggles when clients go off-script.",
+      "Level 3: Graduate Knowledge — Theoretical mastery of SPIN, consultative selling, and funnel math.",
+      "Level 4: Early Field Execution — Applies frameworks live, but <10% close rate.",
+      "Level 5: Steady Mid-Level — Uncovers needs consistently; 15%–25% close rate.",
+      "Level 6: High-Performing Advisor — Strong consultative producer (>30% close rate).",
+      "Level 7: World-Class Theory (Harvard/PG) — Masters PON negotiation, ZOPA/BATNA, behavioral framing.",
+      "Level 8: Executive Execution (Initial) — Uses diagnostic reframing in complex meetings.",
+      "Level 9: Executive Execution (Consistent) — Reverses deep skepticism; 25%–40% close rate.",
+      "Level 10: Master Advisor — Institutional authority; automated referral-compounding practice."
+    ];
+
+    const PILLARS = [
+      {
+        id: "discovery",
+        name: "Diagnostic Discovery (SPIN)",
+        shortMeaning: "Asking doctor-like questions (Situation, Problem, Implication, Need-Payoff) so clients see their own gaps before you pitch.",
+        explanation: "Acting like a doctor instead of a salesperson. Rather than pitching right away, you ask structured questions—Situation, Problem, Implication, and Need-Payoff—to help the client see their own gaps and the cost of doing nothing.",
+        tiers: {
+          low: "Pitches product features early; asks mostly basic fact-finding questions.",
+          mid: "Uncovers clear client problems, but struggles to build urgency around inaction.",
+          top: "Guides clients to calculate the exact financial/risk cost of waiting before any solution is shown."
+        },
+        linksByTier: {
+          low: [
+            { label: "SPIN Selling Basics Explained (YouTube)", url: "https://www.youtube.com/results?search_query=SPIN+Selling+basics+explained+for+beginners" },
+            { label: "Consultative Discovery Questions Guide", url: "https://www.youtube.com/results?search_query=consultative+sales+discovery+questions+examples" }
+          ],
+          mid: [
+            { label: "Mastering Implication Questions (YouTube)", url: "https://www.youtube.com/results?search_query=SPIN+selling+implication+questions+examples" },
+            { label: "MIT OCW Entrepreneurial Sales", url: "https://ocw.mit.edu/search/?q=sales" }
+          ],
+          top: [
+            { label: "Challenger Sale: Commercial Teaching", url: "https://www.youtube.com/results?search_query=Challenger+Sale+commercial+teaching+reframing" },
+            { label: "Executive Diagnostic Selling (HBR)", url: "https://hbr.org/search?term=consultative+selling" }
+          ]
+        },
+        horizons: {
+          "1 Week": {
+            drill: "Write 4 SPIN questions (1 each for S, P, I, N) for your core product and use them on 5 live calls before mentioning any product.",
+            kpi: "Zero unprompted product monologues in the first 10 minutes of your next 5 calls."
+          },
+          "1 Month": {
+            drill: "Build a 1-page Diagnostic Question Tree; practice 3 Implication Questions daily that quantify the 12-month cost of inaction.",
+            kpi: "Client speaks >65% of the meeting; 3 hidden risks uncovered in 20+ discovery calls."
+          },
+          "3 Months": {
+            drill: "Score every discovery call (1–5) on depth of Implication Questions; refine your top 5 real-life diagnostic case scenarios.",
+            kpi: "Qualified discovery-to-proposal conversion rate reaches 30%+."
+          },
+          "6 Months": {
+            drill: "Shift from single-product selling to holistic multi-year risk/wealth reviews that naturally uncover 2–3 client needs.",
+            kpi: "Average client adopts 2+ solutions from a single diagnostic review; 35%+ close rate."
+          }
+        }
+      },
+      {
+        id: "trust",
+        name: "Skepticism Reversal & Trust",
+        shortMeaning: "Disarming buyers burned by past mis-selling by openly highlighting risks, lock-ins, and downsides first.",
+        explanation: "Disarming a guarded buyer who has been burned by mis-selling before. Instead of hyping benefits, you openly point out the risks, lock-ins, or downsides first so they drop their guard and see you as an honest advisor.",
+        tiers: {
+          low: "Gets defensive when clients mention past bad experiences or hidden charges.",
+          mid: "Builds warm rapport with friendly leads, but stalls with cynical or burned buyers.",
+          top: "Proactively names industry flaws in the first 60 seconds, turning skeptics into loyal advocates."
+        },
+        linksByTier: {
+          low: [
+            { label: "Building Trust Without Being Pushy (YouTube)", url: "https://www.youtube.com/results?search_query=how+to+build+trust+in+sales+without+being+pushy" },
+            { label: "Chris Voss: Tactical Empathy Basics", url: "https://www.youtube.com/results?search_query=Chris+Voss+tactical+empathy+labeling+basics" }
+          ],
+          mid: [
+            { label: "Chris Voss Accusation Audit (YouTube)", url: "https://www.youtube.com/results?search_query=Chris+Voss+Accusation+Audit+examples" },
+            { label: "Black Swan Group Free Articles", url: "https://www.blackswanltd.com/newsletter" }
+          ],
+          top: [
+            { label: "The Trusted Advisor Framework (YouTube)", url: "https://www.youtube.com/results?search_query=David+Maister+Trust+Equation+advisor" },
+            { label: "Reversing Deep Buyer Skepticism", url: "https://www.youtube.com/results?search_query=overcoming+skeptical+buyers+high+ticket+advisory" }
+          ]
+        },
+        horizons: {
+          "1 Week": {
+            drill: "45-Second Mirror Drill: Rehearse opening a meeting by calmly naming the top 3 past mis-selling fears in your industry.",
+            kpi: "Deliver your honest 'risks-first' opener cleanly on 5 consecutive calls."
+          },
+          "1 Month": {
+            drill: "Create a 1-page 'Exclusions & Risks First' comparison sheet and show it before presenting any returns or upside.",
+            kpi: "Zero defensive pushback in the first 5 minutes; 80% explicit trust-check agreement."
+          },
+          "3 Months": {
+            drill: "Re-engage 15 cold or previously burned prospects using Tactical Empathy ('It sounds like you had a frustrating experience...').",
+            kpi: "Convert at least 4 previously skeptical or stalled prospects into active reviews."
+          },
+          "6 Months": {
+            drill: "Share transparent myth-busting educational posts (WhatsApp/LinkedIn) that disarm skepticism before prospects even meet you.",
+            kpi: "Warm-referred prospects arrive already trusting your transparent advisory style."
+          }
+        }
+      },
+      {
+        id: "aggression",
+        name: "Ethical Aggression & Velocity",
+        shortMeaning: "Politely relentless follow-through that locks in dated next steps without sounding pushy or needy.",
+        explanation: "Being politely relentless about keeping the process moving. You never let a good prospect drift away with a vague 'I will get back to you'—you firmly lock in the next step on the calendar while genuinely protecting their interests.",
+        tiers: {
+          low: "Hesitates to ask for next steps; accepts vague 'send me details on WhatsApp' brush-offs.",
+          mid: "Follows up consistently, but still loses deals to silent non-responses.",
+          top: "Sets clear next-step agreements on every call; 100% of active deals have a dated follow-up."
+        },
+        linksByTier: {
+          low: [
+            { label: "Sandler Upfront Contracts Basics (YouTube)", url: "https://www.youtube.com/results?search_query=Sandler+Upfront+Contract+sales+explained" },
+            { label: "How to Follow Up Without Being Pushy", url: "https://www.youtube.com/results?search_query=how+to+follow+up+in+sales+without+being+annoying" }
+          ],
+          mid: [
+            { label: "Stopping Prospect Ghosting (Sandler)", url: "https://www.youtube.com/results?search_query=Sandler+training+stop+prospects+ghosting+no+decision" },
+            { label: "Sandler Free Resource Library", url: "https://www.sandler.com/resources/" }
+          ],
+          top: [
+            { label: "Mutual Action Plans for Complex Deals", url: "https://www.youtube.com/results?search_query=Mutual+Action+Plan+B2B+sales+closing" },
+            { label: "Ethical Disqualification Mastery", url: "https://www.youtube.com/results?search_query=Sandler+negative+reverse+selling+disqualification" }
+          ]
+        },
+        horizons: {
+          "1 Week": {
+            drill: "Script a 20-second Clear Agreement ('At the end of 15 minutes, you can tell me Yes, No, or let's schedule a deeper review—fair?').",
+            kpi: "Use this agreement on 100% of calls this week; zero vague endings."
+          },
+          "1 Month": {
+            drill: "Never end a meeting without confirming the exact date and time for the next step while still on the call.",
+            kpi: "Non-response rate drops by 25%; 100% of active opportunities have a dated next step."
+          },
+          "3 Months": {
+            drill: "Practice polite disqualification ('It sounds like this isn't a priority right now—should we close the file?') to get honest decisions.",
+            kpi: "Closing time shrinks by 20%; your pipeline is 100% free of endless 'maybes'."
+          },
+          "6 Months": {
+            drill: "Run a clear, mutually agreed step-by-step Action Plan for every complex client from Day 1 to closure.",
+            kpi: "Predictable monthly closing pace with 2x baseline income consistency."
+          }
+        }
+      },
+      {
+        id: "negotiation",
+        name: "Mutual-Gains Negotiation (PON)",
+        shortMeaning: "Win-win agreements anchored on long-term value (Harvard PON) rather than haggling over price or fees.",
+        explanation: "Reaching an agreement where both sides win, without compromising your value or chasing the client. PON refers to Harvard's Program on Negotiation, which focuses on proving long-term value rather than haggling over price or fees.",
+        tiers: {
+          low: "Quickly compromises, discounts, or shrinks the plan at the first sign of price resistance.",
+          mid: "Defends standard terms well, but struggles to expand deal size or handle tough negotiators.",
+          top: "Anchors on full long-term value (ZOPA/BATNA) and closes comprehensive solutions without concessions."
+        },
+        linksByTier: {
+          low: [
+            { label: "Getting to Yes — Summary (YouTube)", url: "https://www.youtube.com/results?search_query=Getting+to+Yes+Harvard+negotiation+summary" },
+            { label: "Handling Price Objections Calmly", url: "https://www.youtube.com/results?search_query=how+to+handle+price+objections+without+discounting" }
+          ],
+          mid: [
+            { label: "BATNA & ZOPA Explained (YouTube)", url: "https://www.youtube.com/results?search_query=Harvard+PON+BATNA+ZOPA+negotiation" },
+            { label: "Harvard PON Daily Blog", url: "https://www.pon.harvard.edu/daily/" }
+          ],
+          top: [
+            { label: "Harvard PON: Multi-Party & Executive Deals", url: "https://www.pon.harvard.edu/category/daily/business-negotiations/" },
+            { label: "Value Anchoring & Framing Mastery", url: "https://www.youtube.com/results?search_query=negotiation+anchoring+effect+Harvard+business" }
+          ]
+        },
+        horizons: {
+          "1 Week": {
+            drill: "Anchor-First Roleplay: Practice stating the comprehensive, full-protection option smoothly, then hold 4 full seconds of silence.",
+            kpi: "Present the full recommended option first in 5 consecutive proposals without self-discounting."
+          },
+          "1 Month": {
+            drill: "Write down your BATNA and the client's cost-of-inaction on a 1-page prep sheet before every high-value meeting.",
+            kpi: "Zero unforced fee or scope concessions across all negotiations this month."
+          },
+          "3 Months": {
+            drill: "Present 3-tier Good/Better/Best options anchored on long-term outcomes so the client chooses *how* to work with you, not *whether* to.",
+            kpi: "Average case size / allocation increases by 25% without margin loss."
+          },
+          "6 Months": {
+            drill: "Lead multi-stakeholder / family / corporate boardroom negotiations using Harvard mutual-gains framing.",
+            kpi: "Consistently close high-value corporate or family accounts as an equal peer."
+          }
+        }
+      },
+      {
+        id: "resilience",
+        name: "Rejection Immunity",
+        shortMeaning: "Treating 'No' or silence as neutral statistics so a tough call never slows down your outreach.",
+        explanation: "Not taking a 'No' or silence personally. It is the mental resilience to treat rejection as normal probability statistics so a tough call never ruins your mood or stops you from making the next one.",
+        tiers: {
+          low: "A single rude refusal or unanswered follow-up drains energy and delays outreach for days.",
+          mid: "Handles routine 'Nos' fine, but still hesitates before calling senior or cold prospects.",
+          top: "Completely detached from outcome; treats every 'No' as neutral data moving toward the next 'Yes'."
+        },
+        linksByTier: {
+          low: [
+            { label: "Jia Jiang: 100 Days of Rejection (TED)", url: "https://www.youtube.com/results?search_query=Jia+Jiang+100+days+of+rejection+TED" },
+            { label: "Overcoming Call Reluctance Basics", url: "https://www.youtube.com/results?search_query=overcoming+sales+call+reluctance+beginners" }
+          ],
+          mid: [
+            { label: "Stoic Resilience for Salespeople", url: "https://www.youtube.com/results?search_query=Stoicism+handling+rejection+sales" },
+            { label: "Go for No! Mindset Summary", url: "https://www.youtube.com/results?search_query=Go+for+No+book+summary+sales" }
+          ],
+          top: [
+            { label: "Detachment & Executive Composure", url: "https://www.youtube.com/results?search_query=emotional+regulation+high+stakes+sales+executive" },
+            { label: "Calling CXOs & HNI Clients Without Fear", url: "https://www.youtube.com/results?search_query=how+to+sell+to+C+suite+executives+confidence" }
+          ]
+        },
+        horizons: {
+          "1 Week": {
+            drill: "The '15 Nos Quota': Draw 15 boxes on paper and actively collect 15 explicit 'Nos' this week, celebrating each box checked.",
+            kpi: "Complete all 15 boxes with zero emotional hesitation before dialing."
+          },
+          "1 Month": {
+            drill: "Log every rejection with a neutral 1-line reason (Timing / Need / Trust) to train your mind to see statistics instead of personal failure.",
+            kpi: "100% consistent daily outreach regardless of prior call outcomes."
+          },
+          "3 Months": {
+            drill: "Intentionally call 5 'intimidating' senior or high-net-worth prospects every week to expand your social comfort zone.",
+            kpi: "Zero call reluctance with senior decision-makers; 60+ executive conversations logged."
+          },
+          "6 Months": {
+            drill: "Maintain calm composure through complex deal losses, immediately running a 5-minute clinical review and moving on.",
+            kpi: "Zero burnout or multi-day slumps across the entire 6-month cycle."
+          }
+        }
+      },
+      {
+        id: "presence",
+        name: "Vocal Presence & Improv",
+        shortMeaning: "Speaking calmly with authoritative downward inflection and thinking clearly on your feet under pressure.",
+        explanation: "How you sound and how well you think on your feet. It covers speaking calmly with authority (downward inflection and deliberate pauses) and staying composed when a client asks an unexpected question.",
+        tiers: {
+          low: "Speaks too fast, over-explains, or uses hesitant upward tone when challenged.",
+          mid: "Clear and articulate on familiar topics, but loses rhythm when thrown off-script.",
+          top: "Commands the room as an equal peer; uses calm silence and effortless pivots under pressure."
+        },
+        linksByTier: {
+          low: [
+            { label: "Julian Treasure: How to Speak (TED)", url: "https://www.youtube.com/results?search_query=Julian+Treasure+how+to+speak+so+that+people+want+to+listen" },
+            { label: "Downward Vocal Inflection Drill", url: "https://www.youtube.com/results?search_query=downward+inflection+vocal+authority+drill" }
+          ],
+          mid: [
+            { label: "Stanford GSB: Think Fast, Talk Smart", url: "https://www.gsb.stanford.edu/business-podcasts/think-fast-talk-smart-podcast" },
+            { label: "Thinking on Your Feet in Meetings", url: "https://www.youtube.com/results?search_query=Matt+Abrahams+think+fast+talk+smart+Stanford" }
+          ],
+          top: [
+            { label: "Executive Presence & Strategic Silence", url: "https://www.youtube.com/results?search_query=executive+presence+strategic+silence+boardroom" },
+            { label: "Commanding High-Stakes Q&A", url: "https://www.youtube.com/results?search_query=executive+communication+handling+tough+questions" }
+          ]
+        },
+        horizons: {
+          "1 Week": {
+            drill: "Record a 2-minute voice memo explaining your core value; re-record until every sentence ends with a calm downward tone and a 3-second pause.",
+            kpi: "Eliminate hesitant upward tone across 7 daily audio recordings."
+          },
+          "1 Month": {
+            drill: "Practice 5 minutes of daily 'Objection Improv'—pick a random tough question and answer in under 30 seconds using 'Pause → Validate → Pivot'.",
+            kpi: "Steady 130–145 WPM speaking pace; zero rushing during live objections."
+          },
+          "3 Months": {
+            drill: "Deliver 2 structured group talks or webinars and review your own video for posture, eye contact, and vocal authority.",
+            kpi: "Command room attention effortlessly; 20%+ of attendees book 1-on-1 reviews."
+          },
+          "6 Months": {
+            drill: "Master unscripted boardroom and social-setting authority, pivoting smoothly from casual conversation to diagnostic curiosity.",
+            kpi: "Consistently perceived as a senior peer by business owners and families."
+          }
+        }
+      },
+      {
+        id: "simplification",
+        name: "Cognitive Simplification",
+        shortMeaning: "Turning dense, technical facts into a 60-second visual or analogy any busy person grasps instantly.",
+        explanation: "Translating dense, technical details into a 60-second explanation a busy person can grasp instantly. Confused people do not buy; making complex numbers and structures simple makes saying 'yes' effortless.",
+        tiers: {
+          low: "Overloads clients with technical jargon, spreadsheets, or lengthy product brochures.",
+          mid: "Explains concepts accurately, but still takes 10–15 minutes to get the core point across.",
+          top: "Distills complex structures into a 60-second visual or analogy the client can repeat back instantly."
+        },
+        linksByTier: {
+          low: [
+            { label: "Feynman Technique Explained (YouTube)", url: "https://www.youtube.com/results?search_query=Feynman+Technique+explain+complex+ideas+simply" },
+            { label: "Cutting Jargon in Client Meetings", url: "https://www.youtube.com/results?search_query=how+to+explain+complex+financial+products+simply" }
+          ],
+          mid: [
+            { label: "Nancy Duarte: Structure of a Great Talk", url: "https://www.youtube.com/results?search_query=Nancy+Duarte+TED+secret+structure+of+great+talks" },
+            { label: "Back-of-the-Napkin Visual Selling", url: "https://www.youtube.com/results?search_query=Dan+Roam+Back+of+the+Napkin+visual+thinking" }
+          ],
+          top: [
+            { label: "Minto Pyramid Principle (McKinsey)", url: "https://www.youtube.com/results?search_query=Barbara+Minto+Pyramid+Principle+executive+communication" },
+            { label: "Executive Storytelling for Advisors", url: "https://www.youtube.com/results?search_query=business+storytelling+executive+presentations+HBR" }
+          ]
+        },
+        horizons: {
+          "1 Week": {
+            drill: "60-Second Paper Drill: Explain your main product on blank paper using at most 3 boxes, 2 arrows, and 3 numbers—zero jargon.",
+            kpi: "Explain your core offering in under 60 seconds to a non-expert who can repeat it back."
+          },
+          "1 Month": {
+            drill: "Build a list of 5 everyday analogies (e.g., health, driving, or home safety) to replace your 5 most technical product terms.",
+            kpi: "Client accurately summarizes the value mechanism in their own words within 2 minutes."
+          },
+          "3 Months": {
+            drill: "Replace multi-page brochures with a single 1-page visual diagnostic scorecard tailored to each client's numbers.",
+            kpi: "Decision-making time cuts in half because clients no longer feel overwhelmed."
+          },
+          "6 Months": {
+            drill: "Create a signature 3-minute visual framework (video/deck/whiteboard) that becomes your unmistakable personal advisory signature.",
+            kpi: "Clients actively share your simple visual explanations when referring friends."
+          }
+        }
+      },
+      {
+        id: "systems",
+        name: "Compounding Daily Systems",
+        shortMeaning: "Relying on a fixed daily routine for outreach and referrals instead of bursts of motivation.",
+        explanation: "Relying on a fixed daily routine instead of unpredictable bursts of motivation. It means having a repeatable, low-fatigue habit for outreach, follow-ups, and asking for referrals so your income pipeline grows steadily on its own.",
+        tiers: {
+          low: "Prospects only when income feels tight; tracks follow-ups loosely from memory.",
+          mid: "Maintains a steady weekly rhythm, but relies mostly on manual effort rather than referrals.",
+          top: "Runs a disciplined 90-minute daily revenue block with systematic referral loops that compound."
+        },
+        linksByTier: {
+          low: [
+            { label: "James Clear: Atomic Habits Articles", url: "https://jamesclear.com/articles" },
+            { label: "Simple Daily Sales Routine Setup", url: "https://www.youtube.com/results?search_query=simple+daily+sales+prospecting+routine+time+blocking" }
+          ],
+          mid: [
+            { label: "Simple Sales Pipeline Tracker (YouTube)", url: "https://www.youtube.com/results?search_query=simple+sales+pipeline+tracker+spreadsheet+CRM" },
+            { label: "How to Ask for Referrals Naturally", url: "https://www.youtube.com/results?search_query=how+to+ask+clients+for+referrals+financial+advisor" }
+          ],
+          top: [
+            { label: "Building a Referral-Only Advisory Engine", url: "https://www.youtube.com/results?search_query=Bill+Cates+referral+system+financial+advisor" },
+            { label: "Quarterly Client Review & Retention Systems", url: "https://www.youtube.com/results?search_query=client+review+meeting+structure+retention+referrals" }
+          ]
+        },
+        horizons: {
+          "1 Week": {
+            drill: "Block a non-negotiable 60-minute Morning Revenue Block (before checking news or general messages) for 5 consecutive workdays.",
+            kpi: "Complete 5 straight morning blocks with 10 outreach/follow-up touchpoints per day."
+          },
+          "1 Month": {
+            drill: "Set up a simple 4-column tracker (Contacted → Diagnostic → Proposal → Closed) and update it every evening in 5 minutes.",
+            kpi: "200+ tracked monthly touchpoints with zero forgotten follow-ups."
+          },
+          "3 Months": {
+            drill: "Install a systematic 'Peak Clarity Referral Ask'—ask every delighted client for 2 warm introductions right after onboarding.",
+            kpi: "40% of new monthly leads originate from warm client introductions."
+          },
+          "6 Months": {
+            drill: "Automate quarterly client reviews and educational touchpoints so renewals, upgrades, and referrals compound automatically.",
+            kpi: "Self-sustaining referral engine generating predictable, ever-growing recurring income."
+          }
+        }
+      }
+    ];
+
+    const HORIZON_BOOST = { "1 Week": 1, "1 Month": 2, "3 Months": 3, "6 Months": 4 };
+
+    function detectPreset(scores) {
+      for (const [key, arr] of Object.entries(PRESETS)) {
+        if (arr.every((v, i) => v === scores[i])) return key;
+      }
+      return null;
+    }
+
+    let state = JSON.parse(localStorage.getItem("harvardSalesState")) || {
+      scores: [...PRESETS.transitioner],
+      horizon: "3 Months"
+    };
+
+    function saveState() {
+      localStorage.setItem("harvardSalesState", JSON.stringify(state));
+    }
+
+    function jumpTo(elementId, event) {
+      if (event) event.preventDefault();
+      const target = document.getElementById(elementId);
+      if (!target) return;
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+      target.classList.remove("highlight-pulse");
+      void target.offsetWidth;
+      target.classList.add("highlight-pulse");
+    }
+
+    function setHorizon(h) {
+      state.horizon = h;
+      saveState();
+      render();
+    }
+
+    function applyPreset(presetKey) {
+      state.scores = [...PRESETS[presetKey]];
+      saveState();
+      render();
+    }
+
+    function resetDefaults() {
+      state = { scores: [...PRESETS.transitioner], horizon: "3 Months" };
+      saveState();
+      render();
+    }
+
+    function exportProgress() {
+      const payload = { date: new Date().toISOString().split("T")[0], timeline: state.horizon, scores: {} };
+      PILLARS.forEach((p, i) => payload.scores[p.name] = state.scores[i]);
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `sales-mastery-${payload.date}.json`;
+      a.click();
+    }
+
+    function renderGlossaryPillars() {
+      const el = document.getElementById("glossary-pillars");
+      el.innerHTML = "";
+      PILLARS.forEach((p, idx) => {
+        const card = document.createElement("div");
+        card.className = "glossary-card";
+        card.id = `exp-${p.id}`;
+        card.innerHTML = `
+          <div>
+            <h3>${idx + 1}. ${p.name}</h3>
+            <p>${p.explanation}</p>
+            <div class="tier-box">
+              <div class="tier-heading">What a typical person at each level actually does:</div>
+              <div class="tier-row"><span class="tier-label">Transitioner (0–4):</span> ${p.tiers.low}</div>
+              <div class="tier-row"><span class="tier-label mid">Mid-Level (5–6):</span> ${p.tiers.mid}</div>
+              <div class="tier-row"><span class="tier-label top">World-Class (7–10):</span> ${p.tiers.top}</div>
+            </div>
+          </div>
+          <a href="#dashboard-top" class="back-top">&uarr; Back to Dashboard</a>
+        `;
+        el.appendChild(card);
+      });
+    }
+
+    function getTierInfo(score) {
+      if (score <= 4) return { key: "low", label: "Transitioner Level (0–4)" };
+      if (score <= 6) return { key: "mid", label: "Mid-Level (5–6)" };
+      return { key: "top", label: "World-Class Level (7–10)" };
+    }
+
+    function render() {
+      // Highlight active Training Timeline
+      document.querySelectorAll(".horizon-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.horizon === state.horizon);
+      });
+
+      // Highlight active Starting Profile (if scores match a preset)
+      const activePreset = detectPreset(state.scores);
+      document.querySelectorAll(".preset-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.preset === activePreset);
+      });
+
+      const boost = HORIZON_BOOST[state.horizon];
+      const total = state.scores.reduce((a, b) => a + b, 0);
+      const avgPct = Math.round((total / (PILLARS.length * 10)) * 100);
+      document.getElementById("kpi-score").textContent = `${avgPct}%`;
+      document.getElementById("kpi-target").textContent = `+${boost} Level${boost > 1 ? 's' : ''} (${state.horizon})`;
+      document.getElementById("prescription-horizon-badge").textContent = `${state.horizon} Plan`;
+
+      // Sliders
+      const slidersEl = document.getElementById("sliders-container");
+      slidersEl.innerHTML = "";
+      PILLARS.forEach((p, idx) => {
+        const val = state.scores[idx];
+        const div = document.createElement("div");
+        div.className = "slider-item";
+        div.innerHTML = `
+          <div class="slider-header">
+            <a class="term-link slider-title" href="#exp-${p.id}" onclick="jumpTo('exp-${p.id}', event)" title="Click for full breakdown">
+              <span>${idx + 1}. ${p.name}</span>
+              <span class="help-icon">?</span>
+            </a>
+            <span class="score-badge">${val} / 10</span>
+          </div>
+          <div class="slider-meaning">${p.shortMeaning}</div>
+          <input type="range" min="0" max="10" step="1" value="${val}" oninput="updateScore(${idx}, this.value)" />
+          <div class="level-desc">${LEVELS[val]}</div>
+        `;
+        slidersEl.appendChild(div);
+      });
+
+      // Chart
+      const chartEl = document.getElementById("chart-container");
+      chartEl.innerHTML = "";
+      PILLARS.forEach((p, idx) => {
+        const cur = state.scores[idx];
+        const tgt = Math.min(10, cur + boost);
+        const row = document.createElement("div");
+        row.className = "bar-row";
+        row.innerHTML = `
+          <div class="bar-labels">
+            <a class="term-link" href="#exp-${p.id}" onclick="jumpTo('exp-${p.id}', event)" title="Click for full breakdown">${p.name}</a>
+            <span>${cur} &rarr; <strong style="color:var(--target)">${tgt}</strong></span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-target" style="width:${tgt * 10}%"></div>
+            <div class="bar-current" style="width:${cur * 10}%"></div>
+          </div>
+        `;
+        chartEl.appendChild(row);
+      });
+
+      // Top 3 Skill Gaps (Level-Matched Links + Timeline-Matched Drills)
+      const ranked = PILLARS.map((p, idx) => ({ ...p, score: state.scores[idx], target: Math.min(10, state.scores[idx] + boost) }))
+        .sort((a, b) => a.score - b.score);
+
+      document.getElementById("kpi-bottleneck").textContent = `${ranked[0].name} (Lvl ${ranked[0].score})`;
+
+      const presEl = document.getElementById("prescriptions-container");
+      presEl.innerHTML = "";
+      ranked.slice(0, 3).forEach(item => {
+        const hPlan = item.horizons[state.horizon];
+        const tier = getTierInfo(item.score);
+        const linksHtml = item.linksByTier[tier.key]
+          .map(l => `<a class="study-link" href="${l.url}" target="_blank" rel="noopener">${l.label} &nearr;</a>`)
+          .join("");
+
+        const card = document.createElement("div");
+        card.className = "prescription-card";
+        card.innerHTML = `
+          <h3>
+            <a class="term-link" href="#exp-${item.id}" onclick="jumpTo('exp-${item.id}', event)" title="Click for full breakdown">
+              ${item.name} <span class="help-icon">?</span>
+            </a>
+            <span style="color:var(--warn); font-size:0.82rem; margin-left:auto;">(Level ${item.score} &rarr; ${item.target})</span>
+          </h3>
+          <p><span class="tag">Free Study</span><span class="tag tier">${tier.label}</span></p>
+          <div class="study-links">${linksHtml}</div>
+          <p style="margin-top:8px;"><span class="tag">${state.horizon} Drill</span>${hPlan.drill}</p>
+          <p><span class="tag">Measurable Result</span>${hPlan.kpi}</p>
+        `;
+        presEl.appendChild(card);
+      });
+    }
+
+    function updateScore(idx, val) {
+      state.scores[idx] = parseInt(val, 10);
+      saveState();
+      render();
+    }
+
+    renderGlossaryPillars();
+    render();
+  </script>
+</body>
+</html>
