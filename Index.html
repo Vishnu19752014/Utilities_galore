@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workday Reset &amp; Focus Companion</title>
+  <style>
+    :root {
+      --bg: #f0f9ff;
+      --surface: #ffffff;
+      --surface-tint: #e0f7fa;
+      --surface-soft: #f5fcff;
+      --border: #bae6fd;
+      --border-strong: #67e8f9;
+      --text: #0f172a;
+      --text-body: #334155;
+      --text-muted: #475569;
+      --turquoise: #0891b2;
+      --turquoise-bright: #06b6d4;
+      --sea-blue: #0369a1;
+      --sea-deep: #0c4a6e;
+      --coral-accent: #e11d48;
+      --coral-soft: #ffe4e6;
+      --mint-soft: #ccfbf1;
+      --mint-text: #0f766e;
+      --shadow: 0 6px 20px rgba(3, 105, 161, 0.08);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(180deg, #e0f2fe 0%, #f0fdfa 100%);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 22px 16px 48px;
+      min-height: 100vh;
+    }
+
+    .container { max-width: 780px; margin: 0 auto; }
+
+    header { text-align: center; margin-bottom: 18px; }
+    header h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--sea-deep);
+    }
+    header p { color: var(--sea-blue); font-size: 1rem; font-weight: 500; margin-top: 4px; }
+
+    .intention-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--turquoise-bright);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .intention-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .intention-header h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--sea-deep);
+    }
+
+    .intention-toggle {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--sea-blue);
+      background: var(--surface-tint);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+    }
+
+    .intention-body { margin-top: 12px; font-size: 0.98rem; color: var(--text-body); }
+    .intention-lead { font-size: 1.02rem; color: var(--text); margin-bottom: 12px; }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .pillar-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+
+    .pillar-title {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--turquoise);
+      margin-bottom: 3px;
+    }
+
+    .pillar-desc { font-size: 0.88rem; color: var(--text-body); line-height: 1.45; }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+      background: rgba(255, 255, 255, 0.75);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 10px 14px;
+      border-radius: 9px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--sea-blue), var(--turquoise));
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(8, 145, 178, 0.25);
+    }
+
+    .timer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .timer-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2f1f8;
+    }
+
+    .timer-left { display: flex; align-items: center; gap: 14px; }
+
+    .breath-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #22d3ee, #0284c7);
+      box-shadow: 0 0 12px rgba(6, 182, 212, 0.35);
+      flex-shrink: 0;
+      transition: transform 0.6s ease-in-out;
+    }
+
+    .timer-display {
+      font-size: 2.35rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--sea-deep);
+      line-height: 1;
+    }
+
+    .phase-badge {
+      display: inline-block;
+      background: var(--surface-tint);
+      color: var(--sea-blue);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      margin-bottom: 3px;
+    }
+
+    .pacer-cue { font-size: 0.86rem; font-weight: 600; color: var(--turquoise); }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .phase-instruction {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 12px;
+      line-height: 1.45;
+    }
+
+    button.btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--sea-deep);
+      padding: 8px 15px;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button.btn:hover { background: var(--surface-tint); border-color: var(--turquoise-bright); }
+
+    button.btn-primary {
+      background: linear-gradient(135deg, var(--sea-blue), var(--turquoise));
+      border-color: var(--sea-blue);
+      color: #ffffff;
+    }
+
+    .emergency-row {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--text-body);
+    }
+
+    .emergency-row input { accent-color: var(--coral-accent); width: 16px; height: 16px; cursor: pointer; }
+
+    .emergency-tag {
+      background: var(--coral-soft);
+      color: var(--coral-accent);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .steps-list { display: grid; gap: 12px; margin-bottom: 20px; }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .step-card.active-step { border: 2px solid var(--turquoise-bright); background: #f4fdff; }
+    .step-card.completed { opacity: 0.74; }
+
+    .step-top { display: flex; align-items: flex-start; gap: 12px; }
+    .step-top input[type="checkbox"] { width: 19px; height: 19px; margin-top: 3px; accent-color: var(--turquoise); cursor: pointer; }
+    .step-content { flex: 1; }
+
+    .step-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; }
+    .step-title { font-weight: 700; font-size: 1.02rem; color: var(--sea-deep); }
+    .step-card.completed .step-title { text-decoration: line-through; color: var(--text-muted); }
+
+    .step-time {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--sea-blue);
+      background: var(--surface-tint);
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+
+    .step-action { font-size: 0.96rem; color: var(--text); margin-top: 5px; }
+
+    .step-why {
+      margin-top: 8px;
+      font-size: 0.87rem;
+      color: var(--mint-text);
+      background: #f0fdfa;
+      border-left: 3px solid var(--turquoise-bright);
+      padding: 6px 11px;
+      border-radius: 0 7px 7px 0;
+    }
+
+    .anchor-input-wrap { margin-top: 10px; }
+    .anchor-input-wrap input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #f8feff;
+      color: var(--text);
+    }
+
+    .sprint-banner {
+      background: var(--surface-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-top: 12px;
+    }
+
+    .sprint-banner span {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--turquoise);
+      margin-bottom: 3px;
+    }
+
+    .sprint-banner strong { font-size: 1.05rem; color: var(--sea-deep); }
+
+    .scratchpad-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .scratchpad-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .scratchpad-header h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--sea-deep);
+    }
+
+    .save-status {
+      font-size: 0.78rem;
+      color: var(--mint-text);
+      background: var(--mint-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .park-row { display: flex; gap: 8px; margin-bottom: 10px; }
+    .park-row input { flex: 1; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.92rem; }
+
+    textarea#notesArea {
+      width: 100%;
+      min-height: 130px;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      resize: vertical;
+      background: #f8feff;
+      color: var(--text);
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Workday Reset &amp; Focus Companion</h1>
+      <p>Calm your nervous system in 5 minutes, then focus on one task for 25 minutes.</p>
+    </header>
+
+    <section class="intention-card">
+      <div class="intention-header" id="intentionHeader">
+        <h2>Why We Do This First</h2>
+        <span class="intention-toggle" id="intentionToggleLabel">Hide</span>
+      </div>
+      <div class="intention-body" id="intentionBody">
+        <p class="intention-lead">
+          Forcing concentration when your mind is tired rarely works. Instead, this short routine resets your physiology first so calm focus follows naturally:
+        </p>
+        <div class="pillars-grid">
+          <div class="pillar-item">
+            <span class="pillar-title">1. Body Before Mind</span>
+            <span class="pillar-desc">Cold water and double-inhale sighs slow your heart rate in under 90 seconds.</span>
+          </div>
+          <div class="pillar-item">
+            <span class="pillar-title">2. Widen Before Narrowing</span>
+            <span class="pillar-desc">Expanding peripheral vision breaks tunnel-vision stress before deep work begins.</span>
+          </div>
+          <div class="pillar-item">
+            <span class="pillar-title">3. One Clear Track</span>
+            <span class="pillar-desc">Naming one deliverable and parking stray thoughts frees your working memory.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" id="tabReset">1. 5-Min Reset</button>
+      <button type="button" class="tab-btn" id="tabSprint">2. 25-Min Focus Sprint</button>
+    </div>
+
+    <div id="resetView">
+      <div class="timer-card">
+        <div class="timer-top-row">
+          <div class="timer-left">
+            <div class="breath-circle" id="breathCircle"></div>
+            <div>
+              <span class="phase-badge" id="phaseBadge">Ready — 5-Min Full Reset</span>
+              <div class="timer-display" id="resetTimerDisplay">05:00</div>
+              <div class="pacer-cue" id="pacerLabel">Press Start to begin Step 1</div>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button type="button" class="btn btn-primary" id="startResetBtn">Start</button>
+            <button type="button" class="btn" id="nextPhaseBtn">Next →</button>
+            <button type="button" class="btn" id="resetAllBtn">Reset</button>
+          </div>
+        </div>
+
+        <div class="phase-instruction" id="phaseInstruction">
+          Splash cold water across your forehead, temples, and upper cheekbones 3–4 times to clear mental fog.
+        </div>
+
+        <div class="emergency-row">
+          <input type="checkbox" id="emergencyToggle" />
+          <label for="emergencyToggle"><span class="emergency-tag">60s Quick Mode</span> Jump straight to 3 Physiological Sighs + 30s Peripheral Vision</label>
+        </div>
+      </div>
+
+      <div class="steps-list">
+        <div class="step-card" id="stepCard0">
+          <div class="step-top">
+            <input type="checkbox" id="chk0" data-step="0" />
+            <div class="step-content">
+              <div class="step-header">
+                <span class="step-title">1. Cold-Water Dive Reflex</span>
+                <span class="step-time">0:00 – 0:45</span>
+              </div>
+              <div class="step-action">Splash cold water across your forehead, temples, and upper cheekbones 3–4 times (or hold a cold damp cloth there).</div>
+              <div class="step-why"><strong>Why it helps:</strong> Stimulates the trigeminal nerve around the eyes and upper cheeks, triggering the dive reflex to rapidly slow heart rate and clear mental fog.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card" id="stepCard1">
+          <div class="step-top">
+            <input type="checkbox" id="chk1" data-step="1" />
+            <div class="step-content">
+              <div class="step-header">
+                <span class="step-title">2. Physiological Sighs (3x)</span>
+                <span class="step-time">0:45 – 1:30</span>
+              </div>
+              <div class="step-action">Take two quick inhales through your nose (one deep breath + one sharp top-off inhale), followed by one long, slow mouth exhale. Repeat 3 times.</div>
+              <div class="step-why"><strong>Why it helps:</strong> Reinflates collapsed air sacs in the lungs for better oxygen exchange while the extended exhale activates the vagus nerve to drop acute tension.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card" id="stepCard2">
+          <div class="step-top">
+            <input type="checkbox" id="chk2" data-step="2" />
+            <div class="step-content">
+              <div class="step-header">
+                <span class="step-title">3. Visual Spotlight Shifting</span>
+                <span class="step-time">1:30 – 3:00</span>
+              </div>
+              <div class="step-action">Focus sharply on one fixed object at eye level for 30s. Keeping your eyes still, widen your awareness to take in your full peripheral vision for 60s.</div>
+              <div class="step-why"><strong>Why it helps:</strong> Shifting from narrow focal vision to wide panoramic awareness signals the nervous system to step down from stress-driven tunnel vision.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card" id="stepCard3">
+          <div class="step-top">
+            <input type="checkbox" id="chk3" data-step="3" />
+            <div class="step-content">
+              <div class="step-header">
+                <span class="step-title">4. Sensory Grounding Scan</span>
+                <span class="step-time">3:00 – 4:15</span>
+              </div>
+              <div class="step-action">Without moving, notice 3 physical contact points (feet on floor, back on chair, hands on desk) and 3 distinct ambient sounds around you.</div>
+              <div class="step-why"><strong>Why it helps:</strong> Interrupts repetitive mental loops by anchoring attention in immediate, concrete physical sensations rather than abstract worries.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card" id="stepCard4">
+          <div class="step-top">
+            <input type="checkbox" id="chk4" data-step="4" />
+            <div class="step-content">
+              <div class="step-header">
+                <span class="step-title">5. Single-Task Anchor</span>
+                <span class="step-time">4:15 – 5:00</span>
+              </div>
+              <div class="step-action">Write one clear sentence below defining your exact deliverable for the next 25 minutes. Close all unrelated tabs.</div>
+              <div class="step-why"><strong>Why it helps:</strong> Committing to one concrete output removes decision fatigue and sets a clear boundary against mid-task context switching.</div>
+              <div class="anchor-input-wrap">
+                <input type="text" id="anchorInput" placeholder="My single 25-minute goal: e.g., Review client portfolio allocation..." />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="sprintView" class="hidden">
+      <div class="timer-card">
+        <div class="timer-top-row">
+          <div>
+            <span class="phase-badge">Deep-Focus Work Block</span>
+            <div class="timer-display" id="sprintTimerDisplay">25:00</div>
+          </div>
+          <div class="controls">
+            <button type="button" class="btn btn-primary" id="startSprintBtn">Start 25-Min Sprint</button>
+            <button type="button" class="btn" id="resetSprintBtn">Reset</button>
+          </div>
+        </div>
+
+        <div class="sprint-banner">
+          <span>Locked Single-Task Anchor</span>
+          <strong id="sprintAnchorDisplay">No task set yet — enter your 25-minute priority below.</strong>
+        </div>
+
+        <div class="anchor-input-wrap">
+          <input type="text" id="sprintAnchorEdit" placeholder="Edit your 25-minute deliverable here..." />
+        </div>
+      </div>
+    </div>
+
+    <section class="scratchpad-card">
+      <div class="scratchpad-header">
+        <h3>Notes &amp; Distraction Scratchpad</h3>
+        <span class="save-status" id="saveStatus">Ready</span>
+      </div>
+
+      <div class="park-row">
+        <input type="text" id="distractionInput" placeholder="Stray thought popped up? Type it here to park it without losing focus..." />
+        <button type="button" class="btn" id="parkThoughtBtn">+ Park Thought</button>
+      </div>
+
+      <textarea id="notesArea" placeholder="Jot down your key takeaways, action items, or parked distractions here..."></textarea>
+
+      <div class="footer-actions">
+        <button type="button" class="btn btn-primary" id="copyBtn">Copy Checklist, Anchor &amp; Notes</button>
+        <button type="button" class="btn" id="clearNotesBtn">Clear Notes</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var fullPhases = [
+        {
+          stepIndex: 0,
+          name: "Step 1 of 5 • Cold-Water Dive Reflex",
+          duration: 45,
+          instruction: "Splash cold water across your forehead, temples, and upper cheekbones 3–4 times (or hold a cold damp cloth there).",
+          pacer: "Cool forehead & temples to lower heart rate"
+        },
+        {
+          stepIndex: 1,
+          name: "Step 2 of 5 • Physiological Sighs (3x)",
+          duration: 45,
+          instruction: "Take two quick inhales through your nose (one deep + one sharp top-off), followed by one long, slow mouth exhale. Repeat 3 times.",
+          pacer: "Double nose inhale → long slow mouth exhale"
+        },
+        {
+          stepIndex: 2,
+          name: "Step 3 of 5 • Visual Spotlight Shifting",
+          duration: 90,
+          instruction: "First 30s: focus sharply on one fixed object at eye level. Next 60s: keep eyes still and widen awareness to full peripheral vision.",
+          pacer: "30s narrow focus → 60s wide panoramic view"
+        },
+        {
+          stepIndex: 3,
+          name: "Step 4 of 5 • Sensory Grounding Scan",
+          duration: 75,
+          instruction: "Without moving, notice 3 physical contact points (feet, back, hands) and 3 distinct ambient sounds around you.",
+          pacer: "Notice 3 touch points + 3 ambient sounds"
+        },
+        {
+          stepIndex: 4,
+          name: "Step 5 of 5 • Single-Task Anchor",
+          duration: 45,
+          instruction: "Write one clear sentence below defining your exact deliverable for the next 25 minutes and close extra tabs.",
+          pacer: "Define one output and clear extra tabs"
+        }
+      ];
+
+      var emergencyPhases = [
+        {
+          stepIndex: 1,
+          name: "Quick Mode 1 of 2 • Physiological Sighs (3x)",
+          duration: 30,
+          instruction: "Do 3 quick double-inhales through your nose followed by long, slow exhales through your mouth.",
+          pacer: "Double nose inhale → long slow mouth exhale"
+        },
+        {
+          stepIndex: 2,
+          name: "Quick Mode 2 of 2 • Peripheral Vision",
+          duration: 30,
+          instruction: "Keep your eyes fixed ahead and consciously widen your awareness to take in the entire room around you.",
+          pacer: "Soften gaze and widen peripheral awareness"
+        }
+      ];
+
+      var activePhases = fullPhases;
+      var currentPhaseIdx = 0;
+      var remainingSeconds = activePhases[0].duration;
+      var resetInterval = null;
+      var breathTick = 0;
+
+      var sprintSeconds = 25 * 60;
+      var sprintInterval = null;
+
+      function playChime() {
+        try {
+          var AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          var ctx = new AudioCtx();
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(528, ctx.currentTime);
+          gain.gain.setValueAtTime(0.12, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.8);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.8);
+        } catch (e) {}
+      }
+
+      function formatTime(sec) {
+        var m = String(Math.floor(sec / 60)).padStart(2, "0");
+        var s = String(sec % 60).padStart(2, "0");
+        return m + ":" + s;
+      }
+
+      function updateResetUI() {
+        var phase = activePhases[currentPhaseIdx];
+        document.getElementById("resetTimerDisplay").textContent = formatTime(remainingSeconds);
+        document.getElementById("phaseBadge").textContent = phase.name;
+        document.getElementById("phaseInstruction").textContent = phase.instruction;
+        document.getElementById("pacerLabel").textContent = phase.pacer;
+
+        for (var i = 0; i < 5; i++) {
+          var card = document.getElementById("stepCard" + i);
+          if (card) {
+            card.classList.toggle("active-step", i === phase.stepIndex && resetInterval !== null);
+          }
+        }
+      }
+
+      function saveState() {
+        try {
+          var state = {
+            checks: [0, 1, 2, 3, 4].map(function (i) {
+              return document.getElementById("chk" + i).checked;
+            }),
+            anchor: document.getElementById("anchorInput").value,
+            notes: document.getElementById("notesArea").value
+          };
+          window.localStorage.setItem("workday_reset_v3", JSON.stringify(state));
+          var status = document.getElementById("saveStatus");
+          status.textContent = "Saved";
+          setTimeout(function () { status.textContent = "Auto-saved"; }, 1200);
+        } catch (e) {}
+      }
+
+      function loadState() {
+        try {
+          var raw = window.localStorage.getItem("workday_reset_v3");
+          if (!raw) return;
+          var state = JSON.parse(raw);
+          if (Array.isArray(state.checks)) {
+            state.checks.forEach(function (checked, i) {
+              var chk = document.getElementById("chk" + i);
+              if (chk) {
+                chk.checked = checked;
+                document.getElementById("stepCard" + i).classList.toggle("completed", checked);
+              }
+            });
+          }
+          if (state.anchor) {
+            document.getElementById("anchorInput").value = state.anchor;
+          }
+          if (state.notes) {
+            document.getElementById("notesArea").value = state.notes;
+          }
+        } catch (e) {}
+      }
+
+      /* Intention Toggle */
+      document.getElementById("intentionHeader").addEventListener("click", function () {
+        var body = document.getElementById("intentionBody");
+        var label = document.getElementById("intentionToggleLabel");
+        body.classList.toggle("hidden");
+        label.textContent = body.classList.contains("hidden") ? "Show" : "Hide";
+      });
+
+      /* Mode Tabs */
+      function switchMode(mode) {
+        var isReset = mode === "reset";
+        document.getElementById("resetView").classList.toggle("hidden", !isReset);
+        document.getElementById("sprintView").classList.toggle("hidden", isReset);
+        document.getElementById("tabReset").classList.toggle("active", isReset);
+        document.getElementById("tabSprint").classList.toggle("active", !isReset);
+
+        var val = document.getElementById("anchorInput").value.trim();
+        document.getElementById("sprintAnchorEdit").value = val;
+        document.getElementById("sprintAnchorDisplay").textContent =
+          val || "No task set yet — enter your 25-minute priority below.";
+      }
+
+      document.getElementById("tabReset").addEventListener("click", function () { switchMode("reset"); });
+      document.getElementById("tabSprint").addEventListener("click", function () { switchMode("sprint"); });
+
+      /* Reset Timer Controls */
+      document.getElementById("startResetBtn").addEventListener("click", function () {
+        var btn = this;
+        if (resetInterval) {
+          clearInterval(resetInterval);
+          resetInterval = null;
+          btn.textContent = "Resume";
+          updateResetUI();
+          return;
+        }
+
+        btn.textContent = "Pause";
+        updateResetUI();
+        resetInterval = setInterval(function () {
+          remainingSeconds--;
+          breathTick = (breathTick + 1) % 8;
+          document.getElementById("breathCircle").style.transform = breathTick < 3 ? "scale(1.25)" : "scale(0.9)";
+
+          if (remainingSeconds <= 0) {
+            playChime();
+            var completedStep = activePhases[currentPhaseIdx].stepIndex;
+            var chk = document.getElementById("chk" + completedStep);
+            if (chk && !chk.checked) {
+              chk.checked = true;
+              document.getElementById("stepCard" + completedStep).classList.add("completed");
+              saveState();
+            }
+
+            if (currentPhaseIdx < activePhases.length - 1) {
+              currentPhaseIdx++;
+              remainingSeconds = activePhases[currentPhaseIdx].duration;
+            } else {
+              clearInterval(resetInterval);
+              resetInterval = null;
+              btn.textContent = "Restart";
+              document.getElementById("phaseBadge").textContent = "Reset Complete";
+              document.getElementById("phaseInstruction").textContent = "Done! Switch to '2. 25-Min Focus Sprint' above to begin your work block.";
+              document.getElementById("breathCircle").style.transform = "scale(1)";
+              return;
+            }
+          }
+          updateResetUI();
+        }, 1000);
+      });
+
+      document.getElementById("nextPhaseBtn").addEventListener("click", function () {
+        if (currentPhaseIdx < activePhases.length - 1) {
+          currentPhaseIdx++;
+          remainingSeconds = activePhases[currentPhaseIdx].duration;
+          updateResetUI();
+        }
+      });
+
+      document.getElementById("resetAllBtn").addEventListener("click", function () {
+        if (resetInterval) {
+          clearInterval(resetInterval);
+          resetInterval = null;
+        }
+        document.getElementById("startResetBtn").textContent = "Start";
+        document.getElementById("breathCircle").style.transform = "scale(1)";
+        currentPhaseIdx = 0;
+        remainingSeconds = activePhases[0].duration;
+        for (var i = 0; i < 5; i++) {
+          document.getElementById("chk" + i).checked = false;
+          document.getElementById("stepCard" + i).classList.remove("completed", "active-step");
+        }
+        updateResetUI();
+        saveState();
+      });
+
+      /* Emergency Toggle */
+      document.getElementById("emergencyToggle").addEventListener("change", function () {
+        if (resetInterval) {
+          clearInterval(resetInterval);
+          resetInterval = null;
+          document.getElementById("startResetBtn").textContent = "Start";
+        }
+        activePhases = this.checked ? emergencyPhases : fullPhases;
+        currentPhaseIdx = 0;
+        remainingSeconds = activePhases[0].duration;
+        updateResetUI();
+      });
+
+      /* Step Checkboxes */
+      [0, 1, 2, 3, 4].forEach(function (idx) {
+        document.getElementById("chk" + idx).addEventListener("change", function () {
+          document.getElementById("stepCard" + idx).classList.toggle("completed", this.checked);
+          saveState();
+        });
+      });
+
+      /* Anchor Inputs */
+      document.getElementById("anchorInput").addEventListener("input", saveState);
+      document.getElementById("sprintAnchorEdit").addEventListener("input", function () {
+        var val = this.value;
+        document.getElementById("anchorInput").value = val;
+        document.getElementById("sprintAnchorDisplay").textContent =
+          val.trim() || "No task set yet — enter your 25-minute priority below.";
+        saveState();
+      });
+
+      /* Sprint Timer */
+      document.getElementById("startSprintBtn").addEventListener("click", function () {
+        var btn = this;
+        if (sprintInterval) {
+          clearInterval(sprintInterval);
+          sprintInterval = null;
+          btn.textContent = "Resume Sprint";
+          return;
+        }
+
+        btn.textContent = "Pause Sprint";
+        sprintInterval = setInterval(function () {
+          sprintSeconds--;
+          document.getElementById("sprintTimerDisplay").textContent = formatTime(sprintSeconds);
+          if (sprintSeconds <= 0) {
+            clearInterval(sprintInterval);
+            sprintInterval = null;
+            playChime();
+            btn.textContent = "Sprint Complete!";
+          }
+        }, 1000);
+      });
+
+      document.getElementById("resetSprintBtn").addEventListener("click", function () {
+        if (sprintInterval) {
+          clearInterval(sprintInterval);
+          sprintInterval = null;
+        }
+        sprintSeconds = 25 * 60;
+        document.getElementById("sprintTimerDisplay").textContent = "25:00";
+        document.getElementById("startSprintBtn").textContent = "Start 25-Min Sprint";
+      });
+
+      /* Scratchpad */
+      function parkThought() {
+        var input = document.getElementById("distractionInput");
+        var text = input.value.trim();
+        if (!text) return;
+        var notes = document.getElementById("notesArea");
+        var now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        var line = "[Parked " + now + "] " + text;
+        notes.value = notes.value ? notes.value + "\n" + line : line;
+        input.value = "";
+        saveState();
+      }
+
+      document.getElementById("parkThoughtBtn").addEventListener("click", parkThought);
+      document.getElementById("distractionInput").addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          parkThought();
+        }
+      });
+
+      document.getElementById("notesArea").addEventListener("input", saveState);
+
+      document.getElementById("clearNotesBtn").addEventListener("click", function () {
+        document.getElementById("notesArea").value = "";
+        saveState();
+      });
+
+      document.getElementById("copyBtn").addEventListener("click", function () {
+        var btn = this;
+        var titles = [
+          "1. Cold-Water Dive Reflex (45s)",
+          "2. Physiological Sighs 3x (45s)",
+          "3. Visual Spotlight Shifting (90s)",
+          "4. Sensory Grounding Scan (75s)",
+          "5. Single-Task Anchor (45s)"
+        ];
+        var checklistLines = titles.map(function (t, i) {
+          var done = document.getElementById("chk" + i).checked ? "x" : " ";
+          return "[" + done + "] " + t;
+        }).join("\n");
+
+        var anchor = document.getElementById("anchorInput").value.trim() || "(Not set)";
+        var notes = document.getElementById("notesArea").value.trim() || "(None)";
+
+        var exportText =
+          "5-MINUTE WORKDAY RESET & FOCUS SPRINT\n" +
+          "======================================\n" +
+          checklistLines + "\n\n" +
+          "SINGLE-TASK ANCHOR (25-MIN SPRINT):\n" +
+          anchor + "\n\n" +
+          "NOTES & PARKED THOUGHTS:\n" +
+          notes;
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(exportText).then(function () {
+            btn.textContent = "Copied!";
+            setTimeout(function () { btn.textContent = "Copy Checklist, Anchor & Notes"; }, 1800);
+          });
+        }
+      });
+
+      loadState();
+      updateResetUI();
+    });
+  </script>
+</body>
+</html>
