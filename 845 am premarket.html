@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NSE Trade-Day Regime Engine v1.2</title>
+  <style>
+    :root {
+      --bg: #fffdf7;
+      --card: #ffffff;
+      --border: #f3e2b8;
+      --amber: #d97706;
+      --amber-light: #fef3c7;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --bull: #15803d;
+      --bull-bg: #dcfce7;
+      --bear: #b91c1c;
+      --bear-bg: #fee2e2;
+      --chop: #92400e;
+      --chop-bg: #fef3c7;
+      --warn-bg: #ffedd5;
+      --warn-text: #c2410c;
+    }
+
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      width: 100%;
+      max-width: 580px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(217, 119, 6, 0.08);
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+    h1 { margin: 0; font-size: 1.25rem; color: var(--amber); }
+    .sub { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+
+    .verdict-box {
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 12px;
+      border: 1.5px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .verdict-box.bull { background: var(--bull-bg); color: var(--bull); border-color: #86efac; }
+    .verdict-box.bear { background: var(--bear-bg); color: var(--bear); border-color: #fca5a5; }
+    .verdict-box.chop { background: var(--chop-bg); color: var(--chop); border-color: #fcd34d; }
+    .verdict-label { font-size: 1.15rem; font-weight: 700; letter-spacing: 0.3px; }
+    .verdict-score { font-size: 0.9rem; margin-top: 4px; opacity: 0.9; }
+
+    .risk-flag {
+      display: none;
+      margin-bottom: 18px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid #fdba74;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: center;
+    }
+    .risk-flag.show { display: block; }
+
+    .field { margin-bottom: 14px; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+      background: #fff;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+    select:focus { outline: 2px solid var(--amber); border-color: var(--amber); }
+
+    .toggle-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 16px 0;
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--amber-light);
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+    .toggle-row input { width: 17px; height: 17px; accent-color: var(--amber); cursor: pointer; }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    button {
+      flex: 1;
+      padding: 11px;
+      border: none;
+      border-radius: 10px;
+      background: var(--amber);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #b45309; }
+    button.secondary {
+      background: var(--amber-light);
+      color: var(--chop);
+      border: 1px solid #fcd34d;
+    }
+    button.secondary:hover { background: #fde68a; }
+
+    .note-preview {
+      margin-top: 12px;
+      padding: 10px;
+      background: #f9fafb;
+      border: 1px dashed #d1d5db;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      word-break: break-word;
+    }
+
+    .audit-section {
+      margin-top: 24px;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+    .audit-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .audit-header h2 { margin: 0; font-size: 1rem; color: var(--amber); }
+    .hit-rate {
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--amber-light);
+      color: var(--chop);
+      padding: 4px 10px;
+      border-radius: 99px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+    th, td {
+      padding: 8px 6px;
+      border-bottom: 1px solid #f3f4f6;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th { color: var(--muted); font-weight: 600; }
+    .grade-btn {
+      padding: 4px 7px;
+      font-size: 0.72rem;
+      border-radius: 6px;
+      margin-right: 4px;
+      flex: none;
+    }
+    .grade-btn.pass { background: var(--bull-bg); color: var(--bull); }
+    .grade-btn.miss { background: var(--bear-bg); color: var(--bear); }
+    .empty-log { font-size: 0.82rem; color: var(--muted); text-align: center; padding: 12px 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>NSE Trade-Day Regime Engine</h1>
+      <div class="sub">Minimal 4-Pillar Permission Filter + Audit Log • v1.2</div>
+    </header>
+
+    <div id="verdictBox" class="verdict-box chop">
+      <div id="verdictLabel" class="verdict-label">NON-TRADE DAY — Stand Aside</div>
+      <div id="verdictScore" class="verdict-score">Score: 0 / 10</div>
+    </div>
+
+    <div id="riskFlag" class="risk-flag">
+      Risk Flag: Elevated whipsaw risk — tighten stops & reduce size
+    </div>
+
+    <div class="field">
+      <label for="global">1. Global 3–4 Day Trend (±3)</label>
+      <select id="global" onchange="calc()">
+        <option value="3">+3 — 3–4 days aligned bullish</option>
+        <option value="1">+1 — Mildly bullish / steady</option>
+        <option value="0" selected>0 — Mixed / 1-day blip</option>
+        <option value="-1">-1 — Mildly soft</option>
+        <option value="-3">-3 — 3–4 days aligned bearish (No-Hope Filter)</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="domestic">2. Domestic Broader & Nifty 3-Day Trend (±3)</label>
+      <select id="domestic" onchange="calc()">
+        <option value="3">+3 — Nifty + Mid/Small aligned bullish</option>
+        <option value="1">+1 — Modest buying</option>
+        <option value="0" selected>0 — Chop / conflicting</option>
+        <option value="-1">-1 — Modest selling</option>
+        <option value="-3">-3 — Broad multi-sector distribution</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="flows">3. Institutional Flows & Futures Positioning (±2)</label>
+      <select id="flows" onchange="calc()">
+        <option value="2">+2 — FII buying / short-covering + rising PCR</option>
+        <option value="0" selected>0 — FII/DII cancelling out</option>
+        <option value="-2">-2 — FII pressing shorts / selling + weak PCR</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="catalyst">4. Morning Catalyst (GIFT / Crude / Expiry) (±2)</label>
+      <select id="catalyst" onchange="calc()">
+        <option value="2">+2 — Clean tailwind aligned with trend</option>
+        <option value="0" selected>0 — Neutral / expiry or year-end chop</option>
+        <option value="-2">-2 — Sharp headwind (crude/rate/tariff shock)</option>
+      </select>
+    </div>
+
+    <div class="toggle-group">
+      <div class="toggle-row">
+        <input type="checkbox" id="divergence" onchange="calc()" />
+        <label for="divergence" style="margin:0; font-weight:500;">
+          Nifty / Bank Nifty sharp divergence? (Caps Domestic score at ±1)
+        </label>
+      </div>
+      <div class="toggle-row">
+        <input type="checkbox" id="vixSpike" onchange="calc()" />
+        <label for="vixSpike" style="margin:0; font-weight:500;">
+          India VIX spiking &gt;8–10%? (Shows elevated whipsaw risk flag)
+        </label>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button onclick="copySummary(this)">Copy for Samsung Notes</button>
+      <button class="secondary" onclick="logVerdict()">Log Today's Verdict</button>
+    </div>
+    <div id="notePreview" class="note-preview"></div>
+
+    <div class="audit-section">
+      <div class="audit-header">
+        <h2>Forward-Test Audit Log</h2>
+        <span id="hitRate" class="hit-rate">Hit Rate: —</span>
+      </div>
+      <div id="logContainer"></div>
+      <div class="btn-row" style="margin-top: 10px;">
+        <button class="secondary" onclick="exportCSV()">Export CSV</button>
+        <button class="secondary" onclick="clearLog()">Clear Log</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "nse_regime_audit_v12";
+    let currentState = {};
+
+    function calc() {
+      const g = parseInt(document.getElementById("global").value, 10);
+      let d = parseInt(document.getElementById("domestic").value, 10);
+      const f = parseInt(document.getElementById("flows").value, 10);
+      const c = parseInt(document.getElementById("catalyst").value, 10);
+      const div = document.getElementById("divergence").checked;
+      const vix = document.getElementById("vixSpike").checked;
+
+      if (div) {
+        if (d > 1) d = 1;
+        if (d < -1) d = -1;
+      }
+
+      const total = g + d + f + c;
+      const box = document.getElementById("verdictBox");
+      const label = document.getElementById("verdictLabel");
+      const scoreEl = document.getElementById("verdictScore");
+      const riskFlag = document.getElementById("riskFlag");
+
+      let verdictText = "";
+      let cssClass = "chop";
+
+      if (g === -3 && total >= 3) {
+        verdictText = "NON-TRADE DAY — Global Override Active";
+        cssClass = "chop";
+      } else if (total >= 6) {
+        verdictText = "TRADE DAY — HIGH CONVICTION BULLISH";
+        cssClass = "bull";
+      } else if (total >= 3) {
+        verdictText = "TRADE DAY — SELECTIVE BULLISH";
+        cssClass = "bull";
+      } else if (total <= -6) {
+        verdictText = "TRADE DAY — HIGH CONVICTION BEARISH";
+        cssClass = "bear";
+      } else if (total <= -3) {
+        verdictText = "TRADE DAY — SELECTIVE BEARISH";
+        cssClass = "bear";
+      } else {
+        verdictText = "NON-TRADE DAY — Stand Aside";
+        cssClass = "chop";
+      }
+
+      box.className = "verdict-box " + cssClass;
+      label.textContent = verdictText;
+      scoreEl.textContent = `Score: ${total} / 10 ${div ? "(Domestic capped at ±1)" : ""}`;
+
+      const flags = [];
+      if (div) flags.push("Nifty/Bank Nifty diverging");
+      if (vix) flags.push("VIX >8–10% (whipsaw risk)");
+
+      if (flags.length > 0) {
+        riskFlag.textContent = "Risk Flag: " + flags.join(" • ");
+        riskFlag.classList.add("show");
+      } else {
+        riskFlag.classList.remove("show");
+      }
+
+      const today = new Date().toLocaleDateString("en-IN", {
+        weekday: "short", day: "2-digit", month: "short", year: "numeric"
+      });
+      const summary =
+        `${today} | ${verdictText} | Score: ${total}/10 (G:${g}, D:${d}, F:${f}, C:${c})` +
+        (flags.length ? ` | Risk Flag: ${flags.join(", ")}` : "");
+
+      document.getElementById("notePreview").textContent = summary;
+      currentState = { date: today, verdict: verdictText, score: total, g, d, f, c, flags: flags.join("; "), grade: "" };
+    }
+
+    function copySummary(btn) {
+      const text = document.getElementById("notePreview").textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = "Copied!";
+        setTimeout(() => btn.textContent = "Copy for Samsung Notes", 1400);
+      });
+    }
+
+    function getLogs() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+      catch { return []; }
+    }
+
+    function saveLogs(logs) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
+      renderLogs();
+    }
+
+    function logVerdict() {
+      const logs = getLogs();
+      logs.unshift({ ...currentState, id: Date.now() });
+      saveLogs(logs.slice(0, 60));
+    }
+
+    function gradeEntry(id, grade) {
+      const logs = getLogs().map(item => item.id === id ? { ...item, grade } : item);
+      saveLogs(logs);
+    }
+
+    function renderLogs() {
+      const logs = getLogs();
+      const container = document.getElementById("logContainer");
+      const graded = logs.filter(l => l.grade === "PASS" || l.grade === "MISS");
+      const passed = graded.filter(l => l.grade === "PASS").length;
+      document.getElementById("hitRate").textContent = graded.length
+        ? `Hit Rate: ${Math.round((passed / graded.length) * 100)}% (${passed}/${graded.length})`
+        : "Hit Rate: —";
+
+      if (!logs.length) {
+        container.innerHTML = `<div class="empty-log">No verdicts logged yet. Tap "Log Today's Verdict" at 8:45 AM and grade it at 3:45 PM.</div>`;
+        return;
+      }
+
+      const rows = logs.map(item => `
+        <tr>
+          <td>${item.date}</td>
+          <td><strong>${item.score}</strong> — ${item.verdict.replace("TRADE DAY — ", "")}</td>
+          <td>
+            <button class="grade-btn pass" onclick="gradeEntry(${item.id}, 'PASS')" style="${item.grade === 'PASS' ? 'outline:2px solid #15803d;' : ''}">PASS</button>
+            <button class="grade-btn miss" onclick="gradeEntry(${item.id}, 'MISS')" style="${item.grade === 'MISS' ? 'outline:2px solid #b91c1c;' : ''}">MISS</button>
+          </td>
+        </tr>
+      `).join("");
+
+      container.innerHTML = `
+        <table>
+          <thead><tr><th>Date</th><th>Verdict (Score)</th><th>Audit</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>`;
+    }
+
+    function exportCSV() {
+      const logs = getLogs();
+      if (!logs.length) return;
+      const header = "Date,Verdict,Score,Global,Domestic,Flows,Catalyst,Flags,Grade\n";
+      const body = logs.map(l =>
+        `"${l.date}","${l.verdict}",${l.score},${l.g},${l.d},${l.f},${l.c},"${l.flags}","${l.grade}"`
+      ).join("\n");
+      const blob = new Blob([header + body], { type: "text/csv" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "nse-regime-audit-log.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function clearLog() {
+      if (confirm("Clear all saved forward-test verdicts?")) saveLogs([]);
+    }
+
+    calc();
+    renderLogs();
+  </script>
+</body>
+</html>
